@@ -1,0 +1,113 @@
+
+<ion-content [fullscreen]="true">
+
+  <div class="confirmacion-container">
+
+    <div class="encabezado">
+      <h1>PikPaY</h1>
+
+      <p>
+        {{ modo === 'pagar'
+          ? 'Confirma los datos de tu pago'
+          : 'Confirma los datos de tu cobro' }}
+      </p>
+    </div>
+
+    <div class="tarjeta">
+
+      <div class="participantes">
+
+        <!-- Persona que paga -->
+        <div class="persona">
+
+          <ion-icon name="person-circle-outline"></ion-icon>
+
+          <span>
+            {{ modo === 'pagar' ? nombreUsuario : otraPersona }}
+          </span>
+
+          <small>Pagador</small>
+
+        </div>
+
+        <ion-icon
+          name="arrow-forward-outline"
+          class="flecha">
+        </ion-icon>
+
+        <!-- Persona que recibe -->
+        <div class="persona">
+
+          <ion-icon name="person-circle-outline"></ion-icon>
+
+          <span>
+            {{ modo === 'pagar' ? otraPersona : nombreUsuario }}
+          </span>
+
+          <small>Destinatario</small>
+
+        </div>
+
+      </div>
+
+      <div class="separador"></div>
+
+      <div class="dato">
+
+        <span>
+          {{ modo === 'pagar' ? 'Destinatario' : 'Pagador' }}
+        </span>
+
+        <strong>{{ otraPersona }}</strong>
+
+      </div>
+
+      <div class="dato">
+        <span>Concepto</span>
+        <strong>{{ concepto }}</strong>
+      </div>
+
+      <div class="dato">
+        <span>Método de pago</span>
+        <strong>{{ metodo }}</strong>
+      </div>
+
+      <div class="importe">
+
+        <span>
+          {{ modo === 'pagar' ? 'Importe a pagar' : 'Importe a recibir' }}
+        </span>
+
+        <h2>
+          {{ importe | currency:'MXN':'symbol':'1.2-2' }}
+        </h2>
+
+      </div>
+
+    </div>
+
+    <div class="botones">
+
+      <ion-button
+        expand="block"
+        fill="outline"
+        color="medium"
+        (click)="cancelarPago()">
+
+        Cancelar
+
+      </ion-button>
+
+      <ion-button
+        expand="block"
+        (click)="confirmarPago()">
+
+        {{ modo === 'pagar' ? 'Confirmar pago' : 'Confirmar cobro' }}
+
+      </ion-button>
+
+    </div>
+
+  </div>
+
+</ion-content>

@@ -1,0 +1,120 @@
+
+ion-content {
+  --background: #f4f7fc;
+}
+
+.perfil-container {
+  padding: 25px 20px 35px;
+}
+
+.encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.encabezado h1 {
+  color: #1455d9;
+  font-size: 26px;
+  font-weight: 800;
+  margin: 0;
+}
+
+.encabezado span {
+  color: #718096;
+  font-size: 14px;
+}
+
+.usuario {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.foto-perfil {
+  width: 90px;
+  height: 90px;
+  background: #dce8ff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.foto-perfil ion-icon {
+  color: #1455d9;
+  font-size: 45px;
+}
+
+.usuario h2 {
+  color: #172b4d;
+  font-size: 20px;
+  margin: 12px 0 5px;
+}
+
+.usuario p {
+  color: #718096;
+  font-size: 14px;
+  margin: 0;
+}
+
+.seccion {
+  margin-bottom: 25px;
+}
+
+.seccion h3 {
+  color: #172b4d;
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.opcion {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  background: white;
+  padding: 16px 13px;
+  border-radius: 13px;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.opcion > ion-icon:first-child {
+  color: #1455d9;
+  font-size: 25px;
+}
+
+.opcion-info {
+  flex: 1;
+}
+
+.opcion-info strong {
+  color: #172b4d;
+  font-size: 14px;
+}
+
+.opcion-info p {
+  color: #718096;
+  font-size: 12px;
+  margin: 5px 0 0;
+}
+
+.opcion .flecha {
+  color: #9aa8bd;
+  font-size: 19px;
+}
+
+.cerrar-sesion {
+  margin-top: 10px;
+  --border-radius: 12px;
+  height: 48px;
+  font-weight: 700;
+}
+.menu-button {
+  --color: #1455d9;
+  font-weight: 700;
+  margin-bottom: 15px;
+}

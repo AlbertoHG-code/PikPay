@@ -1,0 +1,122 @@
+
+ion-content {
+  --background: #f4f7fc;
+}
+
+.confirmacion-container {
+  min-height: 100%;
+  padding: 25px 20px;
+}
+
+.encabezado {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.encabezado h1 {
+  color: #1455d9;
+  font-size: 27px;
+  font-weight: 800;
+  margin: 0;
+}
+
+.encabezado p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.tarjeta {
+  background: white;
+  border-radius: 22px;
+  padding: 25px 20px;
+  box-shadow: 0 5px 20px rgba(0,0,0,.04);
+}
+
+.participantes {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  margin-bottom: 25px;
+}
+
+.persona {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 110px;
+}
+
+.persona ion-icon {
+  font-size: 55px;
+  color: #1455d9;
+}
+
+.persona span {
+  color: #172554;
+  font-weight: 700;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.persona small {
+  color: #64748b;
+}
+
+.flecha {
+  font-size: 25px;
+  color: #16a34a;
+}
+
+.separador {
+  height: 1px;
+  background: #e2e8f0;
+  margin-bottom: 22px;
+}
+
+.dato {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+  gap: 6px;
+}
+
+.dato span,
+.importe span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.dato strong {
+  color: #172554;
+  font-size: 15px;
+}
+
+.importe {
+  background: #eaf1ff;
+  border-radius: 15px;
+  padding: 18px;
+  text-align: center;
+  margin-top: 10px;
+}
+
+.importe h2 {
+  color: #1455d9;
+  font-size: 30px;
+  font-weight: 800;
+  margin: 8px 0 0;
+}
+
+.botones {
+  display: flex;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.botones ion-button {
+  flex: 1;
+  height: 48px;
+  font-size: 12px;
+  font-weight: 700;
+  --border-radius: 12px;
+}

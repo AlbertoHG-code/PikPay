@@ -1,0 +1,65 @@
+
+<ion-content [fullscreen]="true">
+  <div class="contenedor-completado">
+
+    <div class="icono-exito">
+      ✓
+    </div>
+
+    <h1>{{ modo === 'pagar' ? '¡Pago realizado!' : '¡Pago recibido!' }}</h1>
+
+    <p class="subtitulo">
+      {{ modo === 'pagar'
+        ? 'Tu pago se ha procesado correctamente.'
+        : 'Has recibido un pago correctamente.' }}
+    </p>
+
+    <div class="tarjeta-comprobante">
+
+      <p class="etiqueta">Importe de la operación</p>
+      <h2>{{ importe | currency:'MXN':'symbol-narrow':'1.2-2' }}</h2>
+
+      <div class="separador"></div>
+
+      <div class="dato">
+        <span>Quién paga</span>
+        <strong>{{ nombrePagador }}</strong>
+      </div>
+
+      <div class="dato">
+        <span>Quién cobra</span>
+        <strong>{{ nombreCobrador }}</strong>
+      </div>
+
+      <div class="dato">
+        <span>Concepto</span>
+        <strong>{{ concepto }}</strong>
+      </div>
+
+      <div class="dato">
+        <span>Método de pago</span>
+        <strong>{{ metodo }}</strong>
+      </div>
+
+      <div class="dato">
+        <span>Referencia</span>
+        <strong>{{ referencia }}</strong>
+      </div>
+
+      <div class="dato">
+        <span>Fecha y hora</span>
+        <strong>{{ fechaOperacion }}</strong>
+      </div>
+
+    </div>
+
+    <p class="mensaje-final">
+      Gracias por utilizar PikPaY.
+    </p>
+
+    <button class="boton-inicio" (click)="regresarInicio()">
+      Regresar al inicio
+    </button>
+
+  </div>
+</ion-content>

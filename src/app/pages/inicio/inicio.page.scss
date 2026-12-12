@@ -1,0 +1,211 @@
+
+ion-content {
+  --background: #f4f7fc;
+}
+
+.inicio-container {
+  min-height: 100%;
+  padding: 25px 20px 35px;
+}
+
+/* Encabezado */
+.encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.encabezado h1 {
+  color: #1455d9;
+  font-size: 27px;
+  font-weight: 800;
+  margin: 0;
+}
+
+.encabezado ion-icon {
+  color: #263b5e;
+  font-size: 25px;
+}
+
+/* Usuario */
+.usuario {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.saludo h2 {
+  color: #172b4d;
+  font-size: 25px;
+  font-weight: 700;
+  margin: 0 0 5px;
+}
+
+.saludo h3 {
+  color: #263b5e;
+  font-size: 19px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.saludo p {
+  color: #718096;
+  font-size: 13px;
+  margin: 7px 0 0;
+}
+
+.foto-perfil {
+  width: 62px;
+  height: 62px;
+  background: #dce8ff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.foto-perfil ion-icon {
+  color: #1455d9;
+  font-size: 32px;
+}
+
+/* Selector Pagar y Cobrar */
+.selector {
+  display: flex;
+  background: #e7edf7;
+  padding: 5px;
+  border-radius: 30px;
+  margin-bottom: 30px;
+}
+
+.selector button {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 13px;
+  border-radius: 25px;
+  color: #718096;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.selector button.activo {
+  background: #1455d9;
+  color: white;
+  box-shadow: 0 3px 8px rgba(20, 85, 217, 0.2);
+}
+
+/* Métodos */
+.titulo-metodos {
+  color: #172b4d;
+  font-size: 19px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.metodos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.metodo {
+  background: white;
+  border: 1px solid #e2e9f3;
+  border-radius: 16px;
+  padding: 20px 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.metodo:active {
+  transform: scale(0.96);
+}
+
+.metodo ion-icon {
+  color: #1455d9;
+  font-size: 29px;
+  margin-bottom: 10px;
+}
+
+.metodo strong {
+  color: #172b4d;
+  font-size: 14px;
+}
+
+.metodo p {
+  color: #718096;
+  font-size: 11px;
+  margin: 6px 0 0;
+}
+
+/* Historial */
+.historial-encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 32px 0 18px;
+}
+
+.historial-encabezado h2 {
+  color: #172b4d;
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.historial-encabezado a {
+  color: #1455d9;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.movimiento {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: white;
+  padding: 15px 12px;
+  border-radius: 13px;
+  margin-bottom: 12px;
+}
+
+.movimiento > ion-icon {
+  font-size: 25px;
+  color: #1455d9;
+}
+
+.movimiento div {
+  flex: 1;
+}
+
+.movimiento strong {
+  color: #172b4d;
+  font-size: 13px;
+}
+
+.movimiento p {
+  color: #718096;
+  font-size: 11px;
+  margin: 5px 0 0;
+}
+
+.negativo {
+  color: #e05252;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.positivo {
+  color: #15965b;
+  font-size: 13px;
+  font-weight: 700;
+}

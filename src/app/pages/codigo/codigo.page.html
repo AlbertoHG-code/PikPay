@@ -1,0 +1,110 @@
+
+<ion-content [fullscreen]="true">
+  <div class="codigo-container">
+
+    <div class="encabezado">
+      <h1>PikPaY</h1>
+      <p>Código corto</p>
+    </div>
+
+    <div class="contenido">
+
+      <div class="icono-codigo">
+        <ion-icon name="keypad-outline"></ion-icon>
+      </div>
+
+      <h2>
+        {{ modo === 'pagar' ? 'Introducir código' : 'Generar código' }}
+      </h2>
+
+      <p>
+        {{ modo === 'pagar'
+          ? 'Ingresa el código que te proporcionó quien cobra.'
+          : 'Establece el monto que deseas cobrar.' }}
+      </p>
+
+      <!-- SECCIÓN PAGAR -->
+      <div *ngIf="modo === 'pagar'" class="seccion-codigo">
+
+      <div class="digitos-codigo">
+
+      <div
+          class="casilla"
+          *ngFor="let digito of digitos; let i = index"
+          [class.activa]="enfocado && i === codigoIngresado.length && codigoIngresado.length < 6">
+
+            {{ digito }}
+
+        <span
+          class="cursor-texto"
+          *ngIf="enfocado && i === codigoIngresado.length && codigoIngresado.length < 6">
+        </span>
+
+      </div>
+
+        <input
+          class="codigo-real"
+          type="text"
+          inputmode="numeric"
+          maxlength="6"
+          autocomplete="one-time-code"
+          [value]="codigoIngresado"
+          (input)="actualizarCodigo($event)"
+          (focus)="enfocado = true"
+          (blur)="enfocado = false"
+        />
+
+      </div>
+
+        <ion-button expand="block" (click)="buscarCodigo()">
+          Continuar
+        </ion-button>
+
+      </div>
+
+      <!-- SECCIÓN COBRAR -->
+      <div *ngIf="modo === 'cobrar'" class="seccion-codigo">
+
+        <ion-label>Importe a cobrar</ion-label>
+
+        <ion-input
+          type="number"
+          inputmode="decimal"
+          placeholder="0.00"
+          [(ngModel)]="importe">
+        </ion-input>
+
+        <ion-button expand="block" (click)="generarCodigo()">
+          Generar código
+        </ion-button>
+
+        <div class="codigo-generado" *ngIf="codigoGenerado">
+
+        <p>Tu código de cobro</p>
+
+           <h2>{{ codigoGenerado }}</h2>
+
+        <p>
+            Importe: {{ importeGenerado | currency:'MXN':'symbol':'1.2-2' }}
+        </p>
+
+</div>
+
+      </div>
+
+    </div>
+
+    <!-- BOTÓN MENÚ -->
+    <ion-button
+      expand="block"
+      fill="clear"
+      class="menu-button"
+      (click)="regresarInicio()">
+
+      <ion-icon name="home-outline" slot="start"></ion-icon>
+      Menú
+
+    </ion-button>
+
+  </div>
+</ion-content>

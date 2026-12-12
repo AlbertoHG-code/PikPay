@@ -1,0 +1,123 @@
+
+ion-content {
+  --background: #f4f7fc;
+}
+
+.qr-container {
+  min-height: 100%;
+  padding: 25px 20px 35px;
+  background: #f4f7fc;
+  color: #172b4d;
+}
+
+.encabezado {
+  text-align: center;
+  margin: 20px 0 30px;
+}
+
+.encabezado h1 {
+  color: #1455d9;
+  font-size: 30px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.encabezado p {
+  color: #64748b;
+  font-size: 15px;
+}
+
+.tarjeta-qr {
+  background: #ffffff;
+  padding: 25px 20px;
+  border-radius: 22px;
+  box-shadow: 0 5px 20px rgba(20, 50, 100, 0.08);
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.icono-qr {
+  width: 75px;
+  height: 75px;
+  margin: 0 auto 18px;
+  border-radius: 20px;
+  background: #eaf1ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icono-qr ion-icon {
+  font-size: 38px;
+  color: #1455d9;
+}
+
+.tarjeta-qr h2 {
+  color: #172b4d;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.tarjeta-qr p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+ion-label {
+  display: block;
+  text-align: left;
+  color: #334155;
+  margin: 20px 0 8px;
+}
+
+ion-input {
+  --background: #f4f7fc;
+  --color: #172b4d;
+  --placeholder-color: #94a3b8;
+  --padding-start: 14px;
+  border: 1px solid #dbe4f0;
+  border-radius: 12px;
+  margin-bottom: 18px;
+}
+
+ion-button {
+  --background: #1455d9;
+  --background-hover: #1046b5;
+  --border-radius: 12px;
+  font-weight: 600;
+  margin-top: 18px;
+  height: 48px;
+}
+
+.codigo-generado {
+  margin-top: 25px;
+  padding: 20px;
+  background: #eaf1ff;
+  border-radius: 15px;
+  text-align: center;
+}
+
+.codigo-generado img {
+  width: 230px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 20px auto;
+  background: white;
+  padding: 10px;
+  border-radius: 12px;
+}
+
+.codigo-generado h2 {
+  color: #1455d9;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.codigo-generado h3,
+.codigo-generado p {
+  color: #334155;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}

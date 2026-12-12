@@ -1,0 +1,106 @@
+
+ion-content {
+  --background: #f4f7fc;
+}
+
+.login-container {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 35px 25px;
+}
+
+.logo-section {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.logo-icon {
+  width: 65px;
+  height: 65px;
+  background: #1455d9;
+  color: white;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 35px;
+  font-weight: bold;
+  margin: 0 auto 12px;
+}
+
+.logo-section h1 {
+  color: #12316b;
+  font-size: 30px;
+  font-weight: 800;
+  margin: 0;
+}
+
+.logo-section p {
+  color: #718096;
+  margin-top: 7px;
+}
+
+.form-section h2 {
+  color: #172b4d;
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  color: #718096;
+  margin-bottom: 30px;
+}
+
+.input-group {
+  margin-bottom: 20px;
+}
+
+.input-group ion-label {
+  display: block;
+  color: #263b5e;
+  font-weight: 600;
+  margin-bottom: 9px;
+}
+
+.input-group ion-input {
+  --background: white;
+  --border-color: #dce4f0;
+  --border-radius: 12px;
+  --color: #172b4d;
+  --padding-start: 14px;
+}
+
+.forgot-password {
+  text-align: right;
+  margin: 5px 0 25px;
+}
+
+a {
+  color: #1455d9;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.login-button {
+  --background: #1455d9;
+  --border-radius: 12px;
+  --box-shadow: none;
+  height: 50px;
+  font-weight: 700;
+}
+
+.register-section {
+  text-align: center;
+  margin-top: 25px;
+  color: #718096;
+}
+
+.footer {
+  text-align: center;
+  color: #98a4b5;
+  font-size: 12px;
+  margin-top: 40px;
+}

@@ -1,0 +1,112 @@
+
+ion-content {
+  --background: #f3f6fc;
+}
+
+.contenedor-completado {
+  min-height: 100%;
+  padding: 35px 22px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.icono-exito {
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  background: #dcfce7;
+  color: #16a34a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 55px;
+  font-weight: bold;
+  margin-bottom: 18px;
+}
+
+h1 {
+  color: #172554;
+  font-size: 25px;
+  font-weight: 750;
+  text-align: center;
+  margin: 0;
+}
+
+.subtitulo {
+  color: #64748b;
+  font-size: 14px;
+  text-align: center;
+  margin: 10px 0 25px;
+}
+
+.tarjeta-comprobante {
+  width: 100%;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 23px 20px;
+  box-shadow: 0 5px 20px rgba(15, 23, 42, 0.06);
+}
+
+.etiqueta {
+  color: #64748b;
+  text-align: center;
+  font-size: 13px;
+  margin: 0;
+}
+
+h2 {
+  color: #0f172a;
+  font-size: 34px;
+  font-weight: 750;
+  text-align: center;
+  margin: 8px 0 22px;
+}
+
+.separador {
+  height: 1px;
+  background: #e2e8f0;
+  margin-bottom: 20px;
+}
+
+.dato {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 19px;
+}
+
+.dato:last-child {
+  margin-bottom: 0;
+}
+
+.dato span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.dato strong {
+  color: #172554;
+  font-size: 13px;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.mensaje-final {
+  color: #64748b;
+  font-size: 13px;
+  margin: 25px 0 20px;
+  text-align: center;
+}
+
+.boton-inicio {
+  width: 100%;
+  height: 52px;
+  border: none;
+  border-radius: 13px;
+  background: #2563eb;
+  color: white;
+  font-size: 15px;
+  font-weight: 650;
+}

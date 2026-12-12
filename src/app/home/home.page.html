@@ -1,0 +1,58 @@
+
+<ion-content [fullscreen]="true">
+  <div class="login-container">
+
+    <div class="logo-section">
+      <div class="logo-icon">P</div>
+      <h1>PikPaY</h1>
+      <p>Tu dinero, más cerca.</p>
+    </div>
+
+    <div class="form-section">
+      <h2>¡Bienvenido!</h2>
+      <p class="subtitle">Inicia sesión para continuar</p>
+
+      <div class="input-group">
+        <ion-input
+          type="email"
+          placeholder="ejemplo@correo.com"
+          fill="outline"
+          [(ngModel)]="correo">
+        </ion-input>
+      </div>
+
+      <div class="input-group">
+        <ion-label>Contraseña</ion-label>
+          <ion-input
+            type="password"
+            placeholder="Ingresa tu contraseña"
+            fill="outline"
+            [(ngModel)]="contrasena">
+          </ion-input>
+      </div>
+
+      <div class="forgot-password">
+        <a>¿Olvidaste tu contraseña?</a>
+      </div>
+
+      <ion-button expand="block" class="login-button">
+          <ion-button
+            expand="block"
+            class="login-button"
+            (click)="iniciarSesion()">
+            Iniciar sesión
+          </ion-button>
+      </ion-button>
+
+      <div class="register-section">
+        ¿No tienes una cuenta?
+        <a> Regístrate</a>
+      </div>
+    </div>
+
+    <div class="footer">
+      Pagos rápidos, simples y seguros.
+    </div>
+
+  </div>
+</ion-content>

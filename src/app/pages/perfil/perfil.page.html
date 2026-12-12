@@ -1,0 +1,90 @@
+
+<ion-content [fullscreen]="true">
+  <div class="perfil-container">
+
+    <!-- Encabezado -->
+    <div class="encabezado">
+      <h1>PikPaY</h1>
+      <span>Mi perfil</span>
+    </div>
+    <!-- Encabezado regresar a menu-->
+    <ion-button expand="block" fill="clear" class="menu-button"
+        (click)="regresarInicio()">
+      <ion-icon name="home-outline" slot="start"></ion-icon>
+          Menú
+    </ion-button >
+
+    <!-- Foto y datos del usuario -->
+    <div class="usuario"> 
+      <div class="foto-perfil">
+        <ion-icon name="person-outline"></ion-icon>
+      </div>
+
+      <h2>Anonimo A. B.</h2>
+      <p>anonimo123@correo.com</p>
+    </div>
+
+    <!-- Cuentas vinculadas -->
+    <div class="seccion">
+      <h3>Cuentas vinculadas</h3>
+
+      <div class="opcion">
+        <ion-icon name="card-outline"></ion-icon>
+        <div class="opcion-info">
+          <strong>Cuenta bancaria</strong>
+          <p>•••• 1234</p>
+        </div>
+        <ion-icon name="chevron-forward-outline" class="flecha"></ion-icon>
+      </div>
+
+      <div class="opcion" (click)="agregarCuenta()">
+        <ion-icon name="add-circle-outline"></ion-icon>
+        <div class="opcion-info">
+          <strong>Agregar cuenta</strong>
+          <p>Vincula una nueva cuenta bancaria</p>
+        </div>
+        <ion-icon name="chevron-forward-outline" class="flecha"></ion-icon>
+      </div>
+    </div>
+
+    <!-- Opciones del perfil -->
+    <div class="seccion">
+      <h3>Opciones</h3>
+
+      <div class="opcion" (click)="abrirInformacion()">
+        <ion-icon name="person-circle-outline"></ion-icon>
+        <div class="opcion-info">
+          <strong>Información personal</strong>
+          <p>Consulta y modifica tus datos</p>
+        </div>
+        <ion-icon name="chevron-forward-outline" class="flecha"></ion-icon>
+      </div>
+
+      <div class="opcion" (click)="abrirAtencion()">
+        <ion-icon name="headset-outline"></ion-icon>
+        <div class="opcion-info">
+          <strong>Atención al cliente</strong>
+          <p>Ayuda y soporte técnico</p>
+        </div>
+        <ion-icon name="chevron-forward-outline" class="flecha"></ion-icon>
+      </div>
+
+      <div class="opcion" (click)="abrirAcerca()">
+        <ion-icon name="information-circle-outline"></ion-icon>
+        <div class="opcion-info">
+          <strong>Acerca de</strong>
+          <p>Preguntas frecuentes e información</p>
+        </div>
+        <ion-icon name="chevron-forward-outline" class="flecha"></ion-icon>
+      </div>
+    </div>
+
+    <!-- Cerrar sesión -->
+    <ion-button expand="block" fill="outline" color="danger"
+      class="cerrar-sesion" (click)="cerrarSesion()">
+      <ion-icon name="log-out-outline" slot="start"></ion-icon>
+      Cerrar sesión
+    </ion-button>
+
+  </div>
+</ion-content>

@@ -1,0 +1,91 @@
+
+<ion-content [fullscreen]="true">
+  <div class="inicio-container">
+
+    <!-- Encabezado -->
+    <div class="encabezado">
+      <h1>PikPaY</h1>
+      <ion-icon name="notifications-outline"></ion-icon>
+    </div>
+
+    <!-- Saludo y perfil -->
+    <div class="usuario">
+      <div class="saludo">
+        <h2>¡Hola!</h2>
+        <h3>Anonimo A. B.</h3>
+        <p>Bienvenido a PikPaY</p>
+      </div>
+
+      <div class="foto-perfil" (click)="abrirPerfil()">
+        <ion-icon name="person-outline"></ion-icon>
+      </div>
+    </div>
+
+    <!-- Selector pagar / cobrar -->
+    <div class="selector">
+      <button
+        [class.activo]="modo === 'pagar'"
+        (click)="cambiarModo('pagar')">
+        Pagar
+      </button>
+
+      <button
+        [class.activo]="modo === 'cobrar'"
+        (click)="cambiarModo('cobrar')">
+        Cobrar
+      </button>
+    </div>
+
+    <!-- Métodos de pago -->
+    <h2 class="titulo-metodos">
+      {{ modo === 'pagar' ? '¿Cómo deseas pagar?' : '¿Cómo deseas cobrar?' }}
+    </h2>
+
+    <div class="metodos">
+
+      <div class="metodo" (click)="seleccionarMetodo('QR')">
+        <ion-icon name="qr-code-outline"></ion-icon>
+        <strong>QR</strong>
+        <p>{{ modo === 'pagar' ? 'Escanear' : 'Generar' }}</p>
+      </div>
+
+      <div class="metodo" (click)="seleccionarMetodo('NFC')">
+        <ion-icon name="radio-outline"></ion-icon>
+        <strong>NFC</strong>
+        <p>{{ modo === 'pagar' ? 'Acercar' : 'Recibir' }}</p>
+      </div>
+
+      <div class="metodo" (click)="seleccionarMetodo('Código')">
+        <ion-icon name="keypad-outline"></ion-icon>
+        <strong>Código</strong>
+        <p>{{ modo === 'pagar' ? 'Introducir' : 'Generar' }}</p>
+      </div>
+
+    </div>
+
+    <!-- Historial -->
+    <div class="historial-encabezado">
+      <h2>Historial de movimientos</h2>
+      <a>Ver todos</a>
+    </div>
+
+    <div class="movimiento">
+      <ion-icon name="bag-outline"></ion-icon>
+      <div>
+        <strong>Pago realizado</strong>
+        <p>Ejemplo de movimiento</p>
+      </div>
+      <span class="negativo">-$250.00</span>
+    </div>
+
+    <div class="movimiento">
+      <ion-icon name="arrow-down-circle-outline"></ion-icon>
+      <div>
+        <strong>Cobro recibido</strong>
+        <p>Ejemplo de movimiento</p>
+      </div>
+      <span class="positivo">+$500.00</span>
+    </div>
+
+  </div>
+</ion-content>

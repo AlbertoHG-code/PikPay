@@ -1,0 +1,94 @@
+
+<ion-content [fullscreen]="true">
+
+  <div class="qr-container">
+
+    <div class="encabezado">
+      <h1>PikPaY</h1>
+      <p>
+        {{ modo === 'pagar'
+          ? 'Escanea un código QR para pagar'
+          : 'Genera un código QR para cobrar' }}
+      </p>
+    </div>
+
+    <div class="tarjeta-qr">
+
+      <div class="icono-qr">
+        <ion-icon name="qr-code-outline"></ion-icon>
+      </div>
+
+      <!-- MODO PAGAR -->
+      <div *ngIf="modo === 'pagar'">
+
+        <h2>Escanear QR</h2>
+
+        <p>
+          Escanea el código QR del destinatario
+          para consultar los datos del pago.
+        </p>
+
+        <ion-button expand="block" (click)=" escanearQR()">
+          Escanear código QR
+        </ion-button>
+
+      </div>
+
+      <!-- MODO COBRAR -->
+      <div *ngIf="modo === 'cobrar'">
+
+        <h2>Generar QR</h2>
+
+        <p>Ingresa el importe que deseas cobrar.</p>
+
+        <ion-label>Importe a cobrar</ion-label>
+
+        <ion-input
+          type="number"
+          placeholder="Ej. 150.00"
+          [(ngModel)]="importe">
+        </ion-input>
+
+        <ion-button
+          expand="block"
+          (click)="generarQR()">
+          Generar código QR
+        </ion-button>
+
+        <!-- QR GENERADO -->
+        <div class="codigo-generado" *ngIf="qrImagen">
+
+          <p>Comparte este código QR para recibir el pago</p>
+
+          <img
+            [src]="qrImagen"
+            alt="Código QR de PikPaY">
+
+          <h3>Importe:</h3>
+
+          <h2>
+            {{ importe | currency:'MXN':'symbol':'1.2-2' }}
+          </h2>
+
+          <p>Referencia: {{ referencia }}</p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <ion-button
+      expand="block"
+      fill="outline"
+      color="medium"
+      (click)="regresarInicio()">
+
+      <ion-icon name="home-outline" slot="start"></ion-icon>
+      Menú
+
+    </ion-button>
+
+  </div>
+
+</ion-content>
