@@ -28,9 +28,14 @@
           para consultar los datos del pago.
         </p>
 
-        <ion-button expand="block" (click)=" escanearQR()">
-          Escanear código QR
+        <ion-button expand="block" [disabled]="cargando()" (click)="escanearQR()">
+          @if (cargando()) { <ion-spinner name="crescent"></ion-spinner> } @else { Escanear código QR }
         </ion-button>
+        @if (simulador) {
+          <ion-button expand="block" fill="clear" size="small" class="boton-dev" (click)="pegarContenido()">
+            Pegar contenido del QR (prueba en navegador)
+          </ion-button>
+        }
 
       </div>
 
@@ -39,40 +44,40 @@
 
         <h2>Generar QR</h2>
 
-        <p>Ingresa el importe que deseas cobrar.</p>
+        @if (cobro(); as cobro) {
+          <div class="codigo-generado">
+            <p>Muestra este QR al cliente: puede pagarlo con PikPaY o con la app de su banco</p>
+            <img [src]="qrImagen()" alt="Código QR de cobro">
+            <h3>Importe:</h3>
+            <h2>{{ cobro.importe | currency:'MXN':'symbol-narrow':'1.2-2' }}</h2>
+            <p>Folio {{ cobro.folio }} · vence a las {{ cobro.fechaExpiracion | date:'HH:mm' }}</p>
+            <p>
+              @if (cobro.estado === 'EN_PROCESO') { El cliente está autorizando el pago en su banco… }
+              @else { Esperando el pago… }
+            </p>
+          </div>
 
-        <ion-label>Importe a cobrar</ion-label>
+          <ion-button expand="block" fill="outline" color="medium" (click)="cancelarCobro()">
+            Cancelar cobro
+          </ion-button>
+          @if (simulador) {
+            <ion-button expand="block" fill="clear" size="small" class="boton-dev" (click)="simularPago()">
+              Simular pago desde un banco (solo desarrollo)
+            </ion-button>
+          }
+        } @else {
+          <p>Ingresa el importe que deseas cobrar.</p>
 
-        <ion-input
-          type="number"
-          placeholder="Ej. 150.00"
-          [(ngModel)]="importe">
-        </ion-input>
+          <ion-label>Importe a cobrar</ion-label>
+          <ion-input type="number" placeholder="Ej. 150.00" [(ngModel)]="importe"></ion-input>
 
-        <ion-button
-          expand="block"
-          (click)="generarQR()">
-          Generar código QR
-        </ion-button>
+          <ion-label>Concepto (opcional)</ion-label>
+          <ion-input maxlength="40" placeholder="Ej. Tacos" [(ngModel)]="concepto"></ion-input>
 
-        <!-- QR GENERADO -->
-        <div class="codigo-generado" *ngIf="qrImagen">
-
-          <p>Comparte este código QR para recibir el pago</p>
-
-          <img
-            [src]="qrImagen"
-            alt="Código QR de PikPaY">
-
-          <h3>Importe:</h3>
-
-          <h2>
-            {{ importe | currency:'MXN':'symbol':'1.2-2' }}
-          </h2>
-
-          <p>Referencia: {{ referencia }}</p>
-
-        </div>
+          <ion-button expand="block" [disabled]="cargando()" (click)="generarQR()">
+            @if (cargando()) { <ion-spinner name="crescent"></ion-spinner> } @else { Generar código QR }
+          </ion-button>
+        }
 
       </div>
 

@@ -1,15 +1,13 @@
 
-import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { Component, inject, signal } from '@angular/core';
+import { Router } from '@angular/router';
 import {
   IonContent,
   IonIcon,
   IonButton
   
 } from '@ionic/angular';
-
-import { Router } from '@angular/router';
-
 import { addIcons } from 'ionicons';
 import {
   personOutline,
@@ -22,6 +20,11 @@ import {
   logOutOutline,
   homeOutline
 } from 'ionicons/icons';
+
+import { ApiService } from '../../core/api.service';
+import type { Cuenta } from '../../core/modelos';
+import { SesionService } from '../../core/sesion.service';
+
 
 @Component({
   selector: 'app-perfil',
@@ -36,7 +39,14 @@ import {
 })
 export class PerfilPage {
 
-  constructor(private router: Router) {
+  private readonly api = inject(ApiService);
+  readonly sesion = inject(SesionService);
+  readonly cuentas = signal<Cuenta[]>([]);
+  readonly cargandoCuentas = signal(false);
+
+  private readonly router = inject(Router);
+
+  constructor() {
     addIcons({
       personOutline,
       cardOutline,
@@ -50,8 +60,23 @@ export class PerfilPage {
     });
   }
 
+  ionViewWillEnter() {
+    this.cargandoCuentas.set(true);
+    this.api.cuentas().subscribe({
+      next: (c) => {
+        this.cuentas.set(c);
+        this.cargandoCuentas.set(false);
+      },
+      error: () => this.cargandoCuentas.set(false),
+    });
+  }
+
+  estadoCuenta(c: Cuenta): string {
+    return { ACTIVE: 'Activa para CoDi', PENDING: 'En activación', PROCESSING: 'En activación', ERROR: 'Rechazada' }[c.codiStatus];
+  }
+
   agregarCuenta() {
-    alert('Próximamente podrás vincular una cuenta bancaria.');
+    this.router.navigate(['/cuenta']);
   }
 
   abrirInformacion() {
@@ -70,6 +95,7 @@ export class PerfilPage {
 }
 
   cerrarSesion() {
-    this.router.navigate(['/home']);
+    this.api.logout().subscribe({ error: () => undefined });
+    this.router.navigate(['/home'], { replaceUrl: true });
   }
 }

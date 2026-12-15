@@ -1,0 +1,54 @@
+<ion-content [fullscreen]="true">
+  <div class="login-container">
+
+    <div class="logo-section">
+      <div class="logo-icon">P</div>
+      <h1>PikPaY</h1>
+      <p>Tu dinero, más cerca.</p>
+    </div>
+
+    <div class="form-section">
+      <h2>Crea tu cuenta</h2>
+      <p class="subtitle">Paga y cobra desde tu celular</p>
+
+      <div class="input-group">
+        <ion-label>Nombre</ion-label>
+        <ion-input placeholder="Nombre(s)" fill="outline" [(ngModel)]="nombre"></ion-input>
+      </div>
+
+      <div class="input-group">
+        <ion-label>Apellidos</ion-label>
+        <ion-input placeholder="Apellidos" fill="outline" [(ngModel)]="apellidos"></ion-input>
+      </div>
+
+      <div class="input-group">
+        <ion-label>Correo electrónico</ion-label>
+        <ion-input type="email" placeholder="ejemplo@correo.com" fill="outline" [(ngModel)]="correo"></ion-input>
+      </div>
+
+      <div class="input-group">
+        <ion-label>Celular (10 dígitos)</ion-label>
+        <ion-input type="tel" inputmode="tel" placeholder="2221234567" fill="outline" [(ngModel)]="telefono"></ion-input>
+      </div>
+
+      <div class="input-group">
+        <ion-label>Contraseña</ion-label>
+        <ion-input type="password" placeholder="Mínimo 8 caracteres" fill="outline" [(ngModel)]="contrasena"></ion-input>
+      </div>
+
+      <ion-button expand="block" class="login-button" [disabled]="cargando()" (click)="registrar()">
+        @if (cargando()) { <ion-spinner name="crescent"></ion-spinner> } @else { Crear cuenta }
+      </ion-button>
+
+      <div class="register-section">
+        ¿Ya tienes cuenta?
+        <a (click)="irALogin()"> Inicia sesión</a>
+      </div>
+    </div>
+
+    <div class="footer">
+      El celular se usa para enviarte los cobros CoDi a tu banco.
+    </div>
+
+  </div>
+</ion-content>

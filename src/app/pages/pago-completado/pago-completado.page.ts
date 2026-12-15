@@ -1,55 +1,35 @@
-
-import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute, Router } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { Router } from '@angular/router';
 import { IonContent } from '@ionic/angular';
 
+import { PagoEnCursoService } from '../../core/pago-en-curso.service';
+
+/** Comprobante de una operación confirmada por el backend (cobro en estado PAGADO). */
 @Component({
   selector: 'app-pago-completado',
   templateUrl: './pago-completado.page.html',
   styleUrls: ['./pago-completado.page.scss'],
-  imports: [
-    CommonModule,
-    IonContent
-  ],
+  imports: [CommonModule, IonContent],
 })
 export class PagoCompletadoPage {
+  private readonly router = inject(Router);
+  private readonly c = inject(PagoEnCursoService).comprobante;
 
-  modo: 'pagar' | 'cobrar' = 'pagar';
+  modo: 'pagar' | 'cobrar' = this.c?.modo ?? 'pagar';
+  importe = this.c?.importe ?? 0;
+  nombrePagador = this.c?.nombrePagador ?? '';
+  nombreCobrador = this.c?.nombreCobrador ?? '';
+  concepto = this.c?.concepto ?? '';
+  metodo = this.c?.metodo ?? '';
+  referencia = this.c?.referencia ?? '';
+  fechaOperacion = this.c ? new Date(this.c.fecha).toLocaleString('es-MX') : '';
 
-  importe: number = 0;
-  nombrePagador: string = 'Persona que paga';
-  nombreCobrador: string = 'Comercio de prueba';
-  concepto: string = 'Compra';
-  metodo: string = 'Código QR';
-  referencia: string = '';
-  fechaOperacion: string = '';
-
-  constructor(
-    private router: Router,
-    private route: ActivatedRoute
-  ) {
-
-    this.route.queryParams.subscribe(params => {
-
-      this.modo = params['modo'] === 'cobrar'
-        ? 'cobrar'
-        : 'pagar';
-
-      this.importe = Number(params['importe']) || 0;
-      this.nombrePagador = params['nombrePagador'] || 'Persona que paga';
-      this.nombreCobrador = params['nombreCobrador'] || 'Comercio de prueba';
-      this.concepto = params['concepto'] || 'Compra';
-      this.metodo = params['metodo'] || 'Código QR';
-      this.referencia = params['referencia'] || '';
-
-      this.fechaOperacion = new Date().toLocaleString('es-MX');
-    });
-
+  ionViewWillEnter() {
+    if (!this.c) this.router.navigate(['/inicio'], { replaceUrl: true });
   }
 
   regresarInicio() {
-    this.router.navigate(['/inicio']);
+    this.router.navigate(['/inicio'], { replaceUrl: true });
   }
-
 }

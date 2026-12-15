@@ -1,0 +1,39 @@
+<ion-content [fullscreen]="true">
+  <div class="codigo-container">
+
+    <div class="encabezado">
+      <h1>PikPaY</h1>
+      <p>Cuenta para recibir pagos</p>
+    </div>
+
+    <div class="contenido">
+
+      <div class="icono-codigo">
+        <ion-icon name="card-outline"></ion-icon>
+      </div>
+
+      <h2>Vincular cuenta CLABE</h2>
+      <p>Aquí recibirás el dinero de tus cobros CoDi.</p>
+
+      <div class="seccion-codigo">
+        <ion-label>CLABE interbancaria (18 dígitos)</ion-label>
+        <ion-input type="text" inputmode="numeric" maxlength="22" placeholder="012180001234567899"
+          [(ngModel)]="clabe"></ion-input>
+
+        <ion-label>Titular de la cuenta</ion-label>
+        <ion-input placeholder="Nombre como aparece en el banco" [(ngModel)]="titular"></ion-input>
+
+        <ion-button expand="block" [disabled]="cargando()" (click)="guardar()">
+          @if (cargando()) { <ion-spinner name="crescent"></ion-spinner> } @else { Vincular cuenta }
+        </ion-button>
+      </div>
+
+    </div>
+
+    <ion-button expand="block" fill="clear" class="menu-button" (click)="regresar()">
+      <ion-icon name="home-outline" slot="start"></ion-icon>
+      Regresar al perfil
+    </ion-button>
+
+  </div>
+</ion-content>

@@ -86,27 +86,32 @@
 
     </div>
 
-    <div class="botones">
-
-      <ion-button
-        expand="block"
-        fill="outline"
-        color="medium"
-        (click)="cancelarPago()">
-
-        Cancelar
-
-      </ion-button>
-
-      <ion-button
-        expand="block"
-        (click)="confirmarPago()">
-
-        {{ modo === 'pagar' ? 'Confirmar pago' : 'Confirmar cobro' }}
-
-      </ion-button>
-
-    </div>
+    @if (!esperando()) {
+      <div class="botones">
+        <ion-button expand="block" fill="outline" color="medium" (click)="cancelarPago()">
+          Cancelar
+        </ion-button>
+        <ion-button expand="block" [disabled]="enviando()" (click)="confirmarPago()">
+          @if (enviando()) { <ion-spinner name="crescent"></ion-spinner> } @else { Confirmar pago }
+        </ion-button>
+      </div>
+    } @else {
+      <div class="tarjeta esperando">
+        <ion-spinner name="crescent"></ion-spinner>
+        <h2>Autoriza el pago en la app de tu banco</h2>
+        <p>Te enviamos una solicitud de cobro CoDi a tu celular. Esta pantalla se actualiza sola.</p>
+      </div>
+      <div class="botones">
+        <ion-button expand="block" fill="outline" color="medium" (click)="cancelarPago()">
+          Salir
+        </ion-button>
+        @if (simulador) {
+          <ion-button expand="block" fill="clear" size="small" (click)="simularAprobacion()">
+            Simular aprobación del banco (solo desarrollo)
+          </ion-button>
+        }
+      </div>
+    }
 
   </div>
 
