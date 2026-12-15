@@ -34,5 +34,9 @@ export const routes: Routes = [
     path: 'pago-completado',
     loadComponent: () => import('./pages/pago-completado/pago-completado.page').then((m) => m.PagoCompletadoPage),
   },
-  {path: '', redirectTo: 'home', pathMatch:'full'},
+  { path: '', redirectTo: 'home', pathMatch: 'full' },
+  {
+    path: 'nfc',
+    loadComponent: () => import('./pages/nfc/nfc.page').then((m) => m.NfcPage),
+  },
 ];

@@ -1,0 +1,104 @@
+
+<ion-content [fullscreen]="true">
+
+  <div class="nfc-container">
+
+    <div class="encabezado">
+      <h1>PikPaY</h1>
+      <p>
+        {{ modo === 'pagar'
+          ? 'Acerca tu teléfono para realizar el pago'
+          : 'Prepara tu teléfono para recibir un pago' }}
+      </p>
+    </div>
+
+    <div class="tarjeta-nfc">
+
+      <div class="icono-nfc">
+        <ion-icon name="radio-outline"></ion-icon>
+      </div>
+
+      <div *ngIf="modo === 'pagar'">
+        <h2>Pagar con NFC</h2>
+        <p>
+          Acerca la parte trasera de tu teléfono
+          al dispositivo que recibirá el pago.
+        </p>
+      </div>
+
+      <div *ngIf="modo === 'cobrar'">
+        <h2>Cobrar con NFC</h2>
+        <p>
+          Tu dispositivo está preparado para
+          recibir la comunicación NFC.
+        </p>
+      </div>
+
+      <div class="estado-nfc">
+        <span class="punto-estado"></span>
+        {{ estadoNFC }}
+      </div>
+
+      <!-- Botón para iniciar lectura -->
+    <ion-button
+      *ngIf="modo === 'pagar' && !leyendoNFC"
+      expand="block"
+      (click)="iniciarNFC()">
+    <ion-icon name="radio-outline" slot="start"></ion-icon>
+        Iniciar lectura NFC
+  </ion-button>
+
+      <!-- Indicador de lectura -->
+    <div *ngIf="modo === 'pagar' && leyendoNFC" class="lectura-nfc">
+
+    <ion-spinner name="crescent"></ion-spinner>
+
+      <h3>Buscando dispositivo NFC...</h3>
+
+      <p>
+          Acerca la parte trasera de ambos teléfonos
+          para establecer la comunicación.
+      </p>
+
+      </div>
+
+      <div *ngIf="modo === 'cobrar'" class="seccion-cobro">
+
+      <ion-label>Importe a cobrar</ion-label>
+
+      <ion-input
+        type="number"
+        inputmode="decimal"
+        placeholder="0.00"
+        [(ngModel)]="importe">
+      </ion-input>
+
+      <ion-button
+        expand="block"
+        (click)="prepararCobroNFC()">
+            Preparar cobro NFC
+      </ion-button>
+
+      </div>
+
+      <div class="resultado-nfc" *ngIf="respuesta">
+        <h3>Respuesta recibida</h3>
+        <p>{{ respuesta }}</p>
+      </div>
+
+    </div>
+
+    <ion-button
+      expand="block"
+      fill="outline"
+      color="medium"
+      (click)="regresarInicio()">
+
+      <ion-icon name="home-outline" slot="start"></ion-icon>
+      Menú
+
+    </ion-button>
+
+  </div>
+
+</ion-content>

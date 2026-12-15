@@ -12,6 +12,7 @@ import {
 import { addIcons } from 'ionicons';
 import {
   arrowForwardOutline,
+  atCircleSharp,
   cogSharp,
   personCircleOutline
 } from 'ionicons/icons';
@@ -80,8 +81,12 @@ export class ConfirmacionPage {
 
         if (this.metodo === 'Código QR'){
           clave = 'pikpay_qr_usados';
+
         }else if (this.metodo === 'Código corto'){
           clave = 'pikpay_codigo_usados';
+
+        }else if (this.metodo === 'NFC'){
+          clave = 'pikpay_nfc_usados';
         }
         
         if (clave) {

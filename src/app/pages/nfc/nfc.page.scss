@@ -1,0 +1,140 @@
+
+ion-content {
+  --background: #f4f7fc;
+}
+
+.nfc-container {
+  min-height: 100%;
+  padding: 25px 20px 35px;
+  background: #f4f7fc;
+  color: #172b4d;
+}
+
+.encabezado {
+  text-align: center;
+  margin: 20px 0 30px;
+}
+
+.encabezado h1 {
+  color: #1455d9;
+  font-size: 30px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.encabezado p {
+  color: #64748b;
+  font-size: 15px;
+}
+
+.tarjeta-nfc {
+  background: #ffffff;
+  padding: 25px 20px;
+  border-radius: 22px;
+  box-shadow: 0 5px 20px rgba(20, 50, 100, 0.08);
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.icono-nfc {
+  width: 75px;
+  height: 75px;
+  margin: 0 auto 18px;
+  border-radius: 20px;
+  background: #eaf1ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icono-nfc ion-icon {
+  font-size: 38px;
+  color: #1455d9;
+}
+
+.tarjeta-nfc h2 {
+  color: #172b4d;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.tarjeta-nfc p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.estado-nfc {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 22px;
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.punto-estado {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #f59e0b;
+}
+
+.resultado-nfc {
+  margin-top: 22px;
+  padding: 18px;
+  background: #eaf1ff;
+  border-radius: 15px;
+  overflow-wrap: anywhere;
+}
+
+.resultado-nfc h3 {
+  color: #1455d9;
+  font-size: 17px;
+}
+
+.resultado-nfc p {
+  color: #334155;
+}
+
+ion-button {
+  --background: #1455d9;
+  --background-hover: #1046b5;
+  --border-radius: 12px;
+  font-weight: 600;
+  margin-top: 18px;
+  height: 48px;
+}
+.lectura-nfc {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 25px 15px;
+  margin-top: 15px;
+  border-radius: 15px;
+  background: rgba(56, 128, 255, 0.08);
+}
+
+.lectura-nfc ion-spinner {
+  width: 45px;
+  height: 45px;
+  margin-bottom: 15px;
+  color: var(--ion-color-primary);
+}
+
+.lectura-nfc h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 5px 0;
+}
+
+.lectura-nfc p {
+  font-size: 14px;
+  color: var(--ion-color-medium);
+  line-height: 1.5;
+  margin-top: 8px;
+}
