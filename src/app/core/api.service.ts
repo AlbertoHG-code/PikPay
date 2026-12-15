@@ -53,6 +53,19 @@ export class ApiService {
     return this.http.get<Usuario>(`${this.url}/api/usuarios/me`);
   }
 
+  /** Actualiza nombre, apellidos y correo; la sesión guardada se actualiza con la respuesta. */
+  actualizarPerfil(nombre: string, apellidos: string, email: string): Observable<Usuario> {
+    return this.http.put<Usuario>(`${this.url}/api/usuarios/me`, { nombre, apellidos, email }).pipe(
+      tap((u) => this.sesion.actualizarUsuario(u)),
+    );
+  }
+
+  /** Cambia la contraseña. El backend cierra las sesiones de otros dispositivos, no la de este. */
+  cambiarPassword(actual: string, nueva: string): Observable<void> {
+    return this.http.put<void>(`${this.url}/api/usuarios/me/password`,
+      { actual, nueva, refreshToken: this.sesion.refreshToken });
+  }
+
   private iniciar(s: Sesion): void {
     this.comercioCache = null;
     this.sesion.guardar(s);
@@ -80,10 +93,10 @@ export class ApiService {
     );
   }
 
-  agregarCuenta(clabe: string, titular: string): Observable<Cuenta> {
+  agregarCuenta(clabe: string, titular: string, alias?: string): Observable<Cuenta> {
     return this.miComercio().pipe(
       switchMap((c) => this.http.post<Cuenta>(`${this.url}/api/comercios/${c.id}/cuentas`,
-        { clabe, titular, entidad: 'PERSON' })),
+        { clabe, titular, entidad: 'PERSON', alias: alias || undefined })),
     );
   }
 

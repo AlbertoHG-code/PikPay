@@ -1,0 +1,232 @@
+<ion-content [fullscreen]="true">
+
+  <div class="nfc-container">
+
+    <!-- Encabezado -->
+    <div class="encabezado">
+      <h1>PikPaY</h1>
+      <p>
+        {{ solicitudPreparada()
+          ? 'Solicitud de cobro NFC'
+          : modo === 'pagar'
+            ? 'Acerca tu teléfono para realizar el pago'
+            : 'Prepara tu teléfono para recibir un pago' }}
+      </p>
+    </div>
+
+    <!-- VISTA DE SOLICITUD PREPARADA -->
+    <div
+      class="solicitud-preparada"
+      *ngIf="modo === 'cobrar' && solicitudPreparada()">
+
+      <div class="icono-solicitud">
+        <ion-icon name="radio-outline"></ion-icon>
+      </div>
+
+      <h2>Solicitud NFC preparada</h2>
+
+      <p class="instruccion">
+        Acerca el teléfono que realizará el pago
+        a este dispositivo.
+      </p>
+
+      <!-- Importe -->
+      <div class="importe-solicitud">
+        <span>Importe solicitado</span>
+        <h1>${{ cobro()?.importe | number:'1.2-2' }}</h1>
+      </div>
+
+      <!-- Referencia -->
+      <div class="referencia-solicitud">
+        <span>{{ simulador && sinNfcEnEsteEquipo() ? 'TOKEN NFC (cópialo en la otra ventana)' : 'FOLIO' }}</span>
+        <strong>{{ simulador && sinNfcEnEsteEquipo() ? respuesta() : cobro()?.folio }}</strong>
+      </div>
+
+      <!-- Temporizador -->
+      <div class="temporizador">
+        <ion-icon name="time-outline"></ion-icon>
+
+        <div>
+          <span>Tiempo restante</span>
+          <h2>{{ tiempoRestante() }}</h2>
+        </div>
+      </div>
+
+      <!-- Estado de la solicitud -->
+      <div
+        class="estado-solicitud"
+        *ngIf="!solicitudExpirada()">
+
+        <span class="punto-estado"></span>
+
+        <div>
+          <strong>Esperando conexión NFC</strong>
+          <p>Acerca el otro dispositivo para compartir la referencia.</p>
+        </div>
+
+      </div>
+
+      <!-- Solicitud vencida -->
+      <div
+        class="solicitud-expirada"
+        *ngIf="solicitudExpirada()">
+
+        <ion-icon name="close-circle-outline"></ion-icon>
+
+        <div>
+          <strong>Solicitud expirada</strong>
+          <p>Genera una nueva solicitud para continuar.</p>
+        </div>
+
+      </div>
+
+      <ion-button
+        *ngIf="!solicitudExpirada()"
+        expand="block"
+        fill="clear"
+        color="danger"
+        (click)="cancelarCobro()">
+        Cancelar cobro
+      </ion-button>
+
+      <ion-button
+        *ngIf="simulador && !solicitudExpirada()"
+        expand="block"
+        fill="outline"
+        class="boton-dev"
+        (click)="simularPago()">
+        Simular pago desde un banco (solo desarrollo)
+      </ion-button>
+
+      <ion-button
+        expand="block"
+        (click)="regresarInicio()"
+        fill="outline"
+        color="medium">
+
+        <ion-icon name="home-outline" slot="start"></ion-icon>
+        Regresar al menú
+
+      </ion-button>
+
+    </div>
+
+    <!-- FORMULARIO NFC -->
+    <div class="tarjeta-nfc" *ngIf="!solicitudPreparada()">
+
+      <div class="icono-nfc">
+        <ion-icon name="radio-outline"></ion-icon>
+      </div>
+
+      <!-- MODO PAGAR -->
+      <div *ngIf="modo === 'pagar'">
+
+        <h2>Pagar con NFC</h2>
+
+        <p>
+          Acerca la parte trasera de tu teléfono
+          al dispositivo que recibirá el pago.
+        </p>
+
+        <div class="estado-nfc">
+          <span class="punto-estado"></span>
+          {{ estadoNFC() }}
+        </div>
+
+        <ion-button
+          *ngIf="!leyendoNFC()"
+          expand="block"
+          (click)="iniciarNFC()">
+
+          <ion-icon name="radio-outline" slot="start"></ion-icon>
+          Iniciar lectura NFC
+
+        </ion-button>
+
+        <ion-button
+          *ngIf="simulador"
+          expand="block"
+          fill="outline"
+          class="boton-dev"
+          (click)="pegarToken()">
+          Pegar token NFC (prueba en navegador)
+        </ion-button>
+
+        <div *ngIf="leyendoNFC()" class="lectura-nfc">
+
+          <ion-spinner name="crescent"></ion-spinner>
+
+          <h3>Buscando dispositivo NFC...</h3>
+
+          <p>
+            Acerca la parte trasera de ambos teléfonos
+            para establecer la comunicación.
+          </p>
+
+        </div>
+
+        <div class="resultado-nfc" *ngIf="respuesta()">
+          <h3>Referencia recibida</h3>
+          <p>{{ respuesta() }}</p>
+        </div>
+
+      </div>
+
+      <!-- MODO COBRAR -->
+      <div *ngIf="modo === 'cobrar'" class="seccion-cobro">
+
+        <h2>Cobrar con NFC</h2>
+
+        <p>
+          Ingresa el importe que deseas cobrar
+          y prepara tu solicitud NFC.
+        </p>
+
+        <ion-label>Importe a cobrar</ion-label>
+
+        <ion-input
+          type="number"
+          inputmode="decimal"
+          placeholder="0.00"
+          [(ngModel)]="importe">
+        </ion-input>
+
+        <ion-label>Concepto (opcional)</ion-label>
+
+        <ion-input
+          type="text"
+          maxlength="40"
+          placeholder="Ej. Tacos"
+          [(ngModel)]="concepto">
+        </ion-input>
+
+        <ion-button
+          expand="block"
+          [disabled]="preparando()"
+          (click)="prepararCobroNFC()">
+
+          <ion-spinner *ngIf="preparando()" name="crescent"></ion-spinner>
+          <ion-icon *ngIf="!preparando()" name="radio-outline" slot="start"></ion-icon>
+          Preparar cobro NFC
+
+        </ion-button>
+
+      </div>
+
+      <!-- Regresar -->
+      <ion-button
+        expand="block"
+        fill="outline"
+        color="medium"
+        (click)="regresarInicio()">
+
+        <ion-icon name="home-outline" slot="start"></ion-icon>
+        Menú
+
+      </ion-button>
+
+    </div>
+
+  </div>
+
+</ion-content>

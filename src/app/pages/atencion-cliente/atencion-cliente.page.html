@@ -1,0 +1,85 @@
+<ion-content [fullscreen]="true">
+
+  <div class="atencion-container">
+
+    <!-- Encabezado -->
+    <div class="encabezado">
+      <button class="boton-regresar" (click)="regresarPerfil()">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </button>
+
+      <h1>Atención al cliente</h1>
+      <div class="espacio"></div>
+    </div>
+
+    <!-- Presentación -->
+    <div class="bienvenida">
+      <div class="icono-soporte">
+        <ion-icon name="headset-outline"></ion-icon>
+      </div>
+
+      <h2>¿Necesitas ayuda?</h2>
+      <p>
+        Estamos para ayudarte. Consulta nuestros medios
+        de contacto para resolver tus dudas sobre PikPaY.
+      </p>
+    </div>
+
+    <!-- Contacto telefónico -->
+    <div class="contacto-card">
+      <div class="contacto-icono">
+        <ion-icon name="call-outline"></ion-icon>
+      </div>
+
+      <div class="contacto-info">
+        <h3>Atención telefónica</h3>
+        <p>{{ telefonoContacto }}</p>
+      </div>
+
+      <ion-button fill="outline" size="small"
+        (click)="llamarSoporte()">
+        Llamar
+      </ion-button>
+    </div>
+
+    <!-- Correo electrónico -->
+    <div class="contacto-card">
+      <div class="contacto-icono">
+        <ion-icon name="mail-outline"></ion-icon>
+      </div>
+
+      <div class="contacto-info">
+        <h3>Correo electrónico</h3>
+        <p>{{ correoContacto }}</p>
+      </div>
+
+      <ion-button fill="outline" size="small"
+        (click)="enviarCorreo()">
+        Escribir
+      </ion-button>
+    </div>
+
+    <!-- Horario -->
+    <div class="contacto-card">
+      <div class="contacto-icono">
+        <ion-icon name="time-outline"></ion-icon>
+      </div>
+
+      <div class="contacto-info">
+        <h3>Horario de atención</h3>
+        <p>{{ horarioAtencion }}</p>
+      </div>
+    </div>
+
+    <!-- Aviso -->
+    <div class="aviso">
+      <ion-icon name="chatbubble-ellipses-outline"></ion-icon>
+      <p>
+        Los medios de contacto y horarios oficiales
+        estarán disponibles próximamente.
+      </p>
+    </div>
+
+  </div>
+
+</ion-content>

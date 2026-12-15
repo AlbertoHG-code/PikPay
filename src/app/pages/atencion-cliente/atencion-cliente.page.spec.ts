@@ -1,20 +1,20 @@
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
-import type { ComponentFixture} from '@angular/core/testing';
+import type { ComponentFixture } from '@angular/core/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 
-import { CuentaPage } from './cuenta.page';
+import { AtencionClientePage } from './atencion-cliente.page';
 
-describe('CuentaPage', () => {
-  let component: CuentaPage;
-  let fixture: ComponentFixture<CuentaPage>;
+describe('AtencionClientePage', () => {
+  let component: AtencionClientePage;
+  let fixture: ComponentFixture<AtencionClientePage>;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
     });
-    fixture = TestBed.createComponent(CuentaPage);
+    fixture = TestBed.createComponent(AtencionClientePage);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

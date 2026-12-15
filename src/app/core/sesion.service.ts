@@ -32,6 +32,12 @@ export class SesionService {
     }
   }
 
+  /** Reemplaza los datos del usuario sin tocar los tokens (tras editar el perfil). */
+  actualizarUsuario(u: Usuario): void {
+    const actual = this.sesion();
+    if (actual) this.guardar({ ...actual, usuario: u });
+  }
+
   cerrar(): void {
     this.sesion.set(null);
     try {

@@ -1,0 +1,193 @@
+.historial-container {
+  padding: 24px 20px;
+  min-height: 100%;
+  background: #f5f7fb;
+}
+
+.encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30px;
+
+  h1 {
+    font-size: 25px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0;
+  }
+}
+
+.boton-regresar {
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 12px;
+  background: white;
+  color: #0f172a;
+  font-size: 22px;
+}
+
+.espacio {
+  width: 42px;
+}
+
+.resumen {
+  margin-bottom: 25px;
+
+  p {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 5px;
+  }
+
+  h2 {
+    color: #0f172a;
+    font-size: 23px;
+    font-weight: 700;
+    margin: 0 0 5px;
+  }
+
+  span {
+    color: #94a3b8;
+    font-size: 13px;
+  }
+}
+
+.filtros {
+  margin-bottom: 22px;
+
+  ion-segment {
+    background: #e8edf5;
+    border-radius: 12px;
+    padding: 4px;
+  }
+
+  ion-segment-button {
+    --indicator-color: #ffffff;
+    --color: #64748b;
+    --color-checked: #0f172a;
+    font-size: 13px;
+    font-weight: 600;
+  }
+}
+
+.lista-movimientos {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.movimiento {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: white;
+  padding: 15px 12px;
+  border-radius: 16px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+.icono-movimiento {
+  width: 43px;
+  height: 43px;
+  min-width: 43px;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 21px;
+
+  &.pago {
+    background: #fee2e2;
+    color: #dc2626;
+  }
+
+  &.cobro {
+    background: #dcfce7;
+    color: #16a34a;
+  }
+}
+
+.informacion {
+  flex: 1;
+  min-width: 0;
+
+  h3 {
+    color: #0f172a;
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0 0 4px;
+  }
+
+  p {
+    color: #64748b;
+    font-size: 12px;
+    margin: 0 0 4px;
+  }
+
+  span {
+    color: #94a3b8;
+    font-size: 11px;
+  }
+}
+
+.detalle {
+  text-align: right;
+
+  h3 {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0 0 6px;
+    white-space: nowrap;
+
+    &.pago {
+      color: #dc2626;
+    }
+
+    &.cobro {
+      color: #16a34a;
+    }
+  }
+
+  .estado {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 4px 7px;
+    border-radius: 20px;
+
+    &.completado {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    &.pendiente {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    &.cancelado {
+      background: #fee2e2;
+      color: #dc2626;
+    }
+  }
+}
+
+.sin-movimientos {
+  text-align: center;
+  padding: 45px 15px;
+  color: #94a3b8;
+
+  ion-icon {
+    font-size: 45px;
+  }
+
+  h3 {
+    color: #475569;
+    font-size: 17px;
+  }
+
+  p {
+    font-size: 13px;
+  }
+}

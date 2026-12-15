@@ -1,0 +1,132 @@
+<ion-content [fullscreen]="true">
+
+  <div class="informacion-container">
+
+    <!-- Encabezado -->
+    <div class="encabezado">
+      <button class="boton-regresar" (click)="regresarPerfil()">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </button>
+
+      <h1>Información personal</h1>
+      <div class="espacio"></div>
+    </div>
+
+    <!-- Datos personales -->
+    <div class="seccion">
+      <div class="titulo-seccion">
+        <ion-icon name="person-outline"></ion-icon>
+        <div>
+          <h2>Datos personales</h2>
+          <p>Consulta y modifica tu información</p>
+        </div>
+      </div>
+
+      <div class="campo">
+        <label>Nombre(s)</label>
+        <div class="input-contenedor">
+          <ion-icon name="person-outline"></ion-icon>
+          <input
+            type="text"
+            name="nombre"
+            [(ngModel)]="nombre"
+            placeholder="Ingresa tu nombre">
+        </div>
+      </div>
+
+      <div class="campo">
+        <label>Apellidos</label>
+        <div class="input-contenedor">
+          <ion-icon name="person-outline"></ion-icon>
+          <input
+            type="text"
+            name="apellidos"
+            [(ngModel)]="apellidos"
+            placeholder="Ingresa tus apellidos">
+        </div>
+      </div>
+
+      <div class="campo">
+        <label>Correo electrónico</label>
+        <div class="input-contenedor">
+          <ion-icon name="mail-outline"></ion-icon>
+          <input
+            type="email"
+            name="correo"
+            [(ngModel)]="correo"
+            placeholder="Ingresa tu correo electrónico">
+        </div>
+      </div>
+    </div>
+
+    <!-- Cambiar contraseña -->
+    <div class="seccion">
+      <div class="titulo-seccion">
+        <ion-icon name="lock-closed-outline"></ion-icon>
+        <div>
+          <h2>Cambiar contraseña</h2>
+          <p>Actualiza tu contraseña de acceso</p>
+        </div>
+      </div>
+
+      <div class="campo">
+        <label>Contraseña actual</label>
+        <div class="input-contenedor">
+          <ion-icon name="lock-closed-outline"></ion-icon>
+          <input
+            [type]="mostrarContrasena ? 'text' : 'password'"
+            name="contrasenaActual"
+            [(ngModel)]="contrasenaActual"
+            placeholder="Ingresa tu contraseña actual">
+          <button type="button" (click)="cambiarVisibilidad()">
+            <ion-icon [name]="mostrarContrasena ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+          </button>
+        </div>
+      </div>
+
+      <div class="campo">
+        <label>Nueva contraseña</label>
+        <div class="input-contenedor">
+          <ion-icon name="lock-closed-outline"></ion-icon>
+          <input
+            [type]="mostrarContrasena ? 'text' : 'password'"
+            name="nuevaContrasena"
+            [(ngModel)]="nuevaContrasena"
+            placeholder="Mínimo 8 caracteres">
+        </div>
+      </div>
+
+      <div class="campo">
+        <label>Confirmar nueva contraseña</label>
+        <div class="input-contenedor">
+          <ion-icon name="lock-closed-outline"></ion-icon>
+          <input
+            [type]="mostrarContrasena ? 'text' : 'password'"
+            name="confirmarContrasena"
+            [(ngModel)]="confirmarContrasena"
+            placeholder="Repite tu nueva contraseña">
+        </div>
+      </div>
+    </div>
+
+    <!-- Información de seguridad -->
+    <div class="aviso-seguridad">
+      <ion-icon name="information-circle-outline"></ion-icon>
+      <p>
+        Tus datos personales deben mantenerse protegidos.
+        Al cambiar tu contraseña se cerrará tu sesión
+        en los demás dispositivos.
+      </p>
+    </div>
+
+    <!-- Guardar -->
+    <ion-button expand="block" class="boton-guardar"
+      [disabled]="guardando()"
+      (click)="guardarCambios()">
+      <ion-icon name="save-outline" slot="start"></ion-icon>
+      {{ guardando() ? 'Guardando…' : 'Guardar cambios' }}
+    </ion-button>
+
+  </div>
+
+</ion-content>

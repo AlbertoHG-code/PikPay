@@ -155,7 +155,7 @@ export class CodigoPage {
 export function manejarErrorCobro(e: unknown, router: Router) {
   const codigo = codigoError(e);
   if (codigo === 'SIN_CUENTA' || codigo === 'CUENTA_NO_ACTIVA') {
-    if (confirm(mensajeError(e) + '\n\n¿Quieres vincular tu cuenta ahora?')) router.navigate(['/cuenta']);
+    if (confirm(mensajeError(e) + '\n\n¿Quieres vincular tu cuenta ahora?')) router.navigate(['/cuentas']);
     return;
   }
   alert(mensajeError(e));

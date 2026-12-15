@@ -1,0 +1,142 @@
+<ion-content [fullscreen]="true">
+
+  <div class="cuentas-container">
+
+    <!-- Encabezado -->
+    <div class="encabezado">
+      <button class="boton-regresar" (click)="regresarPerfil()">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </button>
+
+      <h1>Cuentas vinculadas</h1>
+      <div class="espacio"></div>
+    </div>
+
+    <!-- Presentación -->
+    <div class="presentacion">
+      <div class="icono-cuenta">
+        <ion-icon name="card-outline"></ion-icon>
+      </div>
+
+      <h2>Mis cuentas bancarias</h2>
+      <p>
+        Administra las cuentas que deseas vincular
+        a tu perfil de PikPaY.
+      </p>
+    </div>
+
+    <!-- Cuentas registradas -->
+    <div class="seccion-cuentas">
+
+      <h2>Mis cuentas</h2>
+
+      <div class="cuenta-card" *ngFor="let cuenta of cuentas()">
+
+        <div class="cuenta-icono">
+          <ion-icon name="card-outline"></ion-icon>
+        </div>
+
+        <div class="cuenta-info">
+          <strong>
+            {{ cuenta.banco }} •••• {{ cuenta.terminacion }}
+          </strong>
+
+          <p>{{ cuenta.titular }}</p>
+          <p>{{ estadoCuenta(cuenta) }}{{ cuenta.predeterminada ? ' · Principal' : '' }}</p>
+        </div>
+
+      </div>
+
+      <!-- Cuando no hay cuentas -->
+      <div class="sin-cuentas" *ngIf="cuentas().length === 0">
+        <ion-icon name="card-outline"></ion-icon>
+        <h3>{{ cargando() ? 'Cargando cuentas…' : 'No tienes cuentas vinculadas' }}</h3>
+        <p>{{ cargando() ? 'Consultando tus cuentas.' : 'Agrega una cuenta para poder cobrar.' }}</p>
+      </div>
+
+    </div>
+
+    <!-- Formulario -->
+    <div class="formulario">
+
+      <div class="titulo-formulario">
+        <ion-icon name="add-circle-outline"></ion-icon>
+        <div>
+          <h2>Agregar cuenta</h2>
+          <p>Ingresa los datos de tu cuenta bancaria</p>
+        </div>
+      </div>
+
+      <!-- Nombre del titular -->
+      <div class="campo">
+        <label>Nombre completo del titular</label>
+
+        <div class="input-contenedor">
+          <ion-icon name="person-outline"></ion-icon>
+
+          <input
+            type="text"
+            name="nombreTitular"
+            [(ngModel)]="nombreTitular"
+            placeholder="Nombre del titular">
+        </div>
+      </div>
+
+      <!-- CLABE -->
+      <div class="campo">
+        <label>CLABE interbancaria</label>
+
+        <div class="input-contenedor">
+          <ion-icon name="key-outline"></ion-icon>
+
+          <input
+            type="text"
+            name="clabe"
+            [(ngModel)]="clabe"
+            placeholder="Ingresa los 18 dígitos"
+            inputmode="numeric"
+            maxlength="18"
+            pattern="[0-9]*">
+        </div>
+
+        <span class="ayuda">
+          La CLABE debe contener exactamente 18 dígitos.
+        </span>
+      </div>
+
+      <!-- Alias -->
+      <div class="campo">
+        <label>Alias de la cuenta (opcional)</label>
+
+        <div class="input-contenedor">
+          <ion-icon name="card-outline"></ion-icon>
+
+          <input
+            type="text"
+            name="alias"
+            [(ngModel)]="alias"
+            placeholder="Ej. Mi cuenta principal">
+        </div>
+      </div>
+
+      <!-- Aviso -->
+      <div class="aviso">
+        <ion-icon name="information-circle-outline"></ion-icon>
+        <p>
+          Revisamos que la CLABE sea válida y la damos de alta
+          en CoDi. Ahí recibirás los pagos de tus cobros.
+        </p>
+      </div>
+
+      <!-- Guardar -->
+      <button class="boton-guardar" (click)="agregarCuenta()" [disabled]="guardando()">
+        <ion-spinner *ngIf="guardando()" name="crescent"></ion-spinner>
+        <ion-icon *ngIf="!guardando()" name="save-outline"></ion-icon>
+        {{ guardando() ? 'Guardando…' : 'Guardar cuenta' }}
+      </button>
+
+    </div>
+
+  </div>
+
+</ion-content>

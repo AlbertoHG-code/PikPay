@@ -108,9 +108,17 @@ seleccionarMetodo(metodo: string) {
     return;
   }
 
-  alert('El pago por NFC estará disponible próximamente.');
+  if (metodo === 'NFC') {
+    this.router.navigate(['/nfc'], {
+      queryParams: { modo: this.modo }
+    });
+  }
 }
 
+
+ abrirHistorial() {
+    this.router.navigate(['/historial']);
+  }
 
  abrirPerfil() {
   this.router.navigate(['/perfil']);

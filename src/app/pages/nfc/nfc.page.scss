@@ -1,0 +1,328 @@
+
+ion-content {
+  --background: #f4f7fc;
+}
+
+.nfc-container {
+  min-height: 100%;
+  padding: 25px 20px 35px;
+  background: #f4f7fc;
+  color: #172b4d;
+}
+
+.encabezado {
+  text-align: center;
+  margin: 20px 0 30px;
+}
+
+.encabezado h1 {
+  color: #1455d9;
+  font-size: 30px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.encabezado p {
+  color: #64748b;
+  font-size: 15px;
+}
+
+.tarjeta-nfc {
+  background: #ffffff;
+  padding: 25px 20px;
+  border-radius: 22px;
+  box-shadow: 0 5px 20px rgba(20, 50, 100, 0.08);
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.icono-nfc {
+  width: 75px;
+  height: 75px;
+  margin: 0 auto 18px;
+  border-radius: 20px;
+  background: #eaf1ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icono-nfc ion-icon {
+  font-size: 38px;
+  color: #1455d9;
+}
+
+.tarjeta-nfc h2 {
+  color: #172b4d;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.tarjeta-nfc p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.estado-nfc {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 22px;
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.punto-estado {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #f59e0b;
+}
+
+.resultado-nfc {
+  margin-top: 22px;
+  padding: 18px;
+  background: #eaf1ff;
+  border-radius: 15px;
+  overflow-wrap: anywhere;
+}
+
+.resultado-nfc h3 {
+  color: #1455d9;
+  font-size: 17px;
+}
+
+.resultado-nfc p {
+  color: #334155;
+}
+
+ion-button {
+  --background: #1455d9;
+  --background-hover: #1046b5;
+  --border-radius: 12px;
+  font-weight: 600;
+  margin-top: 18px;
+  height: 48px;
+}
+.lectura-nfc {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 25px 15px;
+  margin-top: 15px;
+  border-radius: 15px;
+  background: rgba(56, 128, 255, 0.08);
+}
+
+.lectura-nfc ion-spinner {
+  width: 45px;
+  height: 45px;
+  margin-bottom: 15px;
+  color: var(--ion-color-primary);
+}
+
+.lectura-nfc h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 5px 0;
+}
+
+.lectura-nfc p {
+  font-size: 14px;
+  color: var(--ion-color-medium);
+  line-height: 1.5;
+  margin-top: 8px;
+}
+/* ==================================
+   SOLICITUD NFC PREPARADA
+================================== */
+
+.solicitud-preparada {
+  background: white;
+  padding: 24px 18px;
+  border-radius: 20px;
+  margin-bottom: 22px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(15, 23, 42, 0.05);
+
+  > h2 {
+    color: #172b4d;
+    font-size: 21px;
+    font-weight: 700;
+    margin: 15px 0 8px;
+  }
+
+  > .instruccion {
+    color: #718096;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 24px;
+  }
+
+  ion-button {
+    margin-top: 22px;
+    --border-radius: 12px;
+  }
+}
+
+.icono-solicitud {
+  width: 85px;
+  height: 85px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e8efff;
+  border-radius: 50%;
+
+  ion-icon {
+    color: #1455d9;
+    font-size: 43px;
+  }
+}
+
+/* Importe */
+
+.importe-solicitud {
+  background: #f4f7fc;
+  padding: 22px 15px;
+  border-radius: 15px;
+  margin-bottom: 18px;
+
+  span {
+    color: #718096;
+    font-size: 13px;
+  }
+
+  h1 {
+    color: #1455d9;
+    font-size: 34px;
+    font-weight: 800;
+    margin: 8px 0 0;
+  }
+}
+
+/* Referencia */
+
+.referencia-solicitud {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 17px 12px;
+  border: 1px dashed #b8c9e8;
+  border-radius: 13px;
+  margin-bottom: 18px;
+
+  span {
+    color: #718096;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  strong {
+    color: #172b4d;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Temporizador */
+
+.temporizador {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 15px;
+  background: #f4f7fc;
+  border-radius: 13px;
+  margin-bottom: 18px;
+
+  > ion-icon {
+    color: #1455d9;
+    font-size: 30px;
+  }
+
+  div {
+    text-align: left;
+  }
+
+  span {
+    color: #718096;
+    font-size: 12px;
+  }
+
+  h2 {
+    color: #172b4d;
+    font-size: 23px;
+    font-weight: 800;
+    margin: 3px 0 0;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Estado esperando conexión */
+
+.estado-solicitud,
+.solicitud-expirada {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  text-align: left;
+  padding: 15px;
+  border-radius: 13px;
+
+  strong {
+    font-size: 13px;
+  }
+
+  p {
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 5px 0 0;
+  }
+}
+
+.estado-solicitud {
+  background: #eaf8ef;
+
+  strong {
+    color: #15803d;
+  }
+
+  p {
+    color: #64748b;
+  }
+}
+
+.punto-estado {
+  width: 10px;
+  height: 10px;
+  min-width: 10px;
+  margin-top: 3px;
+  background: #16a34a;
+  border-radius: 50%;
+}
+
+.solicitud-expirada {
+  background: #feecec;
+
+  ion-icon {
+    color: #dc2626;
+    font-size: 23px;
+  }
+
+  strong {
+    color: #dc2626;
+  }
+
+  p {
+    color: #7f1d1d;
+  }
+}
