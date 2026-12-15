@@ -1,0 +1,153 @@
+ion-content {
+  --background: #f4f7fc;
+}
+
+.atencion-container {
+  padding: 24px 20px 35px;
+}
+
+.encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 25px;
+
+  h1 {
+    color: #172b4d;
+    font-size: 21px;
+    font-weight: 700;
+    margin: 0;
+    text-align: center;
+  }
+}
+
+.boton-regresar {
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 12px;
+  background: white;
+  color: #1455d9;
+  font-size: 22px;
+}
+
+.espacio {
+  width: 42px;
+}
+
+.bienvenida {
+  text-align: center;
+  background: white;
+  padding: 25px 20px;
+  border-radius: 18px;
+  margin-bottom: 22px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+
+  h2 {
+    color: #172b4d;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 14px 0 8px;
+  }
+
+  p {
+    color: #718096;
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0;
+  }
+}
+
+.icono-soporte {
+  width: 75px;
+  height: 75px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e8efff;
+  border-radius: 50%;
+
+  ion-icon {
+    color: #1455d9;
+    font-size: 38px;
+  }
+}
+
+.contacto-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: white;
+  padding: 16px 12px;
+  border-radius: 15px;
+  margin-bottom: 13px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.035);
+
+  ion-button {
+    --border-radius: 10px;
+    --color: #1455d9;
+    --border-color: #1455d9;
+    font-size: 12px;
+    font-weight: 600;
+    margin: 0;
+  }
+}
+
+.contacto-icono {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e8efff;
+  border-radius: 12px;
+
+  ion-icon {
+    color: #1455d9;
+    font-size: 23px;
+  }
+}
+
+.contacto-info {
+  flex: 1;
+  min-width: 0;
+
+  h3 {
+    color: #172b4d;
+    font-size: 13px;
+    font-weight: 700;
+    margin: 0 0 5px;
+  }
+
+  p {
+    color: #718096;
+    font-size: 12px;
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+.aviso {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 15px;
+  background: #eaf1ff;
+  border-radius: 12px;
+  margin-top: 20px;
+
+  ion-icon {
+    color: #1455d9;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  p {
+    color: #475569;
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 0;
+  }
+}

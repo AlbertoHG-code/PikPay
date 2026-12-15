@@ -1,0 +1,64 @@
+<ion-content [fullscreen]="true">
+
+  <div class="acerca-container">
+
+    <!-- Encabezado -->
+    <div class="encabezado">
+      <button class="boton-regresar" (click)="regresarPerfil()">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </button>
+
+      <h1>Acerca de PikPaY</h1>
+      <div class="espacio"></div>
+    </div>
+
+    <!-- Presentación -->
+    <div class="presentacion">
+      <div class="icono-acerca">
+        <ion-icon name="information-circle-outline"></ion-icon>
+      </div>
+
+      <h2>Conoce PikPaY</h2>
+
+      <p>
+        PikPaY facilita el intercambio de referencias de pago
+        mediante diferentes métodos, como QR, NFC y código corto.
+      </p>
+
+      <span>Preguntas frecuentes</span>
+    </div>
+
+    <!-- Preguntas frecuentes -->
+    <div class="seccion-preguntas">
+
+      <h2>¿Cómo podemos ayudarte?</h2>
+
+      <ion-accordion-group expand="inset">
+
+        <ion-accordion
+          *ngFor="let pregunta of preguntas"
+          [value]="pregunta.id">
+
+          <ion-item slot="header">
+            <ion-label>{{ pregunta.pregunta }}</ion-label>
+          </ion-item>
+
+          <div class="respuesta" slot="content">
+            {{ pregunta.respuesta }}
+          </div>
+
+        </ion-accordion>
+
+      </ion-accordion-group>
+
+    </div>
+
+    <!-- Información inferior -->
+    <div class="informacion-inferior">
+      <p>PikPaY</p>
+      <span>Información y ayuda sobre nuestra aplicación.</span>
+    </div>
+
+  </div>
+
+</ion-content>

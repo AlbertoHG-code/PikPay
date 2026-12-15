@@ -50,21 +50,22 @@ export class PerfilPage {
     });
   }
 
-  agregarCuenta() {
-    alert('Próximamente podrás vincular una cuenta bancaria.');
-  }
+ agregarCuenta() {
+  this.router.navigate(['/cuentas']);
+}
 
   abrirInformacion() {
-    alert('Próximamente podrás consultar tu información personal.');
-  }
+  this.router.navigate(['/informacion-personal']);
+}
 
   abrirAtencion() {
-    alert('Próximamente estará disponible la atención al cliente.');
-  }
+  this.router.navigate(['/atencion-cliente']);
+}
 
-  abrirAcerca() {
-    alert('Próximamente encontrarás información sobre PikPaY.');
-  }
+ abrirAcerca() {
+  this.router.navigate(['/acerca']);
+}
+
   regresarInicio() {
   this.router.navigate(['/inicio']);
 }

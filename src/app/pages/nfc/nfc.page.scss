@@ -138,3 +138,191 @@ ion-button {
   line-height: 1.5;
   margin-top: 8px;
 }
+/* ==================================
+   SOLICITUD NFC PREPARADA
+================================== */
+
+.solicitud-preparada {
+  background: white;
+  padding: 24px 18px;
+  border-radius: 20px;
+  margin-bottom: 22px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(15, 23, 42, 0.05);
+
+  > h2 {
+    color: #172b4d;
+    font-size: 21px;
+    font-weight: 700;
+    margin: 15px 0 8px;
+  }
+
+  > .instruccion {
+    color: #718096;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 24px;
+  }
+
+  ion-button {
+    margin-top: 22px;
+    --border-radius: 12px;
+  }
+}
+
+.icono-solicitud {
+  width: 85px;
+  height: 85px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e8efff;
+  border-radius: 50%;
+
+  ion-icon {
+    color: #1455d9;
+    font-size: 43px;
+  }
+}
+
+/* Importe */
+
+.importe-solicitud {
+  background: #f4f7fc;
+  padding: 22px 15px;
+  border-radius: 15px;
+  margin-bottom: 18px;
+
+  span {
+    color: #718096;
+    font-size: 13px;
+  }
+
+  h1 {
+    color: #1455d9;
+    font-size: 34px;
+    font-weight: 800;
+    margin: 8px 0 0;
+  }
+}
+
+/* Referencia */
+
+.referencia-solicitud {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 17px 12px;
+  border: 1px dashed #b8c9e8;
+  border-radius: 13px;
+  margin-bottom: 18px;
+
+  span {
+    color: #718096;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  strong {
+    color: #172b4d;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Temporizador */
+
+.temporizador {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 15px;
+  background: #f4f7fc;
+  border-radius: 13px;
+  margin-bottom: 18px;
+
+  > ion-icon {
+    color: #1455d9;
+    font-size: 30px;
+  }
+
+  div {
+    text-align: left;
+  }
+
+  span {
+    color: #718096;
+    font-size: 12px;
+  }
+
+  h2 {
+    color: #172b4d;
+    font-size: 23px;
+    font-weight: 800;
+    margin: 3px 0 0;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Estado esperando conexión */
+
+.estado-solicitud,
+.solicitud-expirada {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  text-align: left;
+  padding: 15px;
+  border-radius: 13px;
+
+  strong {
+    font-size: 13px;
+  }
+
+  p {
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 5px 0 0;
+  }
+}
+
+.estado-solicitud {
+  background: #eaf8ef;
+
+  strong {
+    color: #15803d;
+  }
+
+  p {
+    color: #64748b;
+  }
+}
+
+.punto-estado {
+  width: 10px;
+  height: 10px;
+  min-width: 10px;
+  margin-top: 3px;
+  background: #16a34a;
+  border-radius: 50%;
+}
+
+.solicitud-expirada {
+  background: #feecec;
+
+  ion-icon {
+    color: #dc2626;
+    font-size: 23px;
+  }
+
+  strong {
+    color: #dc2626;
+  }
+
+  p {
+    color: #7f1d1d;
+  }
+}

@@ -1,0 +1,157 @@
+ion-content {
+  --background: #f4f7fc;
+}
+
+.informacion-container {
+  padding: 24px 20px 35px;
+}
+
+.encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+
+  h1 {
+    color: #172b4d;
+    font-size: 21px;
+    font-weight: 700;
+    margin: 0;
+    text-align: center;
+  }
+}
+
+.boton-regresar {
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 12px;
+  background: white;
+  color: #1455d9;
+  font-size: 22px;
+}
+
+.espacio {
+  width: 42px;
+}
+
+.seccion {
+  background: white;
+  padding: 20px 16px;
+  border-radius: 17px;
+  margin-bottom: 20px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+.titulo-seccion {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+
+  > ion-icon {
+    color: #1455d9;
+    font-size: 27px;
+  }
+
+  h2 {
+    color: #172b4d;
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 4px;
+  }
+
+  p {
+    color: #718096;
+    font-size: 12px;
+    margin: 0;
+  }
+}
+
+.campo {
+  margin-bottom: 18px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  label {
+    display: block;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+}
+
+.input-contenedor {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 49px;
+  padding: 0 12px;
+  background: #f5f7fb;
+  border: 1px solid #e2e8f0;
+  border-radius: 11px;
+
+  > ion-icon {
+    color: #64748b;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    height: 47px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #172b4d;
+    font-size: 13px;
+  }
+
+  input::placeholder {
+    color: #a0aec0;
+  }
+
+  button {
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font-size: 20px;
+    padding: 5px;
+  }
+}
+
+.aviso-seguridad {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px;
+  background: #eaf1ff;
+  border-radius: 12px;
+  margin-bottom: 22px;
+
+  ion-icon {
+    color: #1455d9;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  p {
+    color: #475569;
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 0;
+  }
+}
+
+.boton-guardar {
+  --background: #1455d9;
+  --background-activated: #1044b0;
+  --border-radius: 13px;
+  height: 50px;
+  font-weight: 700;
+  margin: 0;
+}

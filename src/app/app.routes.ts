@@ -39,4 +39,25 @@ export const routes: Routes = [
     path: 'nfc',
     loadComponent: () => import('./pages/nfc/nfc.page').then((m) => m.NfcPage),
   },
+  {
+    path: 'historial',
+    loadComponent: () => import('./pages/historial/historial.page').then((m) => m.HistorialPage),
+  },
+  {
+    path: 'informacion-personal',
+    loadComponent: () =>
+      import('./pages/informacion-personal/informacion-personal.page').then((m) => m.InformacionPersonalPage),
+  },
+  {
+    path: 'atencion-cliente',
+    loadComponent: () => import('./pages/atencion-cliente/atencion-cliente.page').then((m) => m.AtencionClientePage),
+  },
+  {
+    path: 'acerca',
+    loadComponent: () => import('./pages/acerca/acerca.page').then((m) => m.AcercaPage),
+  },
+  {
+    path: 'cuentas',
+    loadComponent: () => import('./pages/cuentas/cuentas.page').then((m) => m.CuentasPage),
+  },
 ];

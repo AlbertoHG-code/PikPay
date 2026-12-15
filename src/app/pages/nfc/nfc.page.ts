@@ -16,7 +16,8 @@ import { addIcons } from 'ionicons';
 import {
   radioOutline,
   homeOutline,
-  navigate,
+  timeOutline,
+  closeCircleOutline
 } from 'ionicons/icons';
 
 import { registerPlugin } from '@capacitor/core';
@@ -63,6 +64,11 @@ export class NfcPage implements OnDestroy {
 
   importe: string = '';
   leyendoNFC: boolean = false;
+  solicitudPreparada: boolean = false;
+  solicitudExpirada: boolean = false;
+  segundosRestantes: number = 60;
+
+private temporizadorNFC: ReturnType<typeof setInterval> | undefined;
 
   constructor(
     private router: Router,
@@ -71,7 +77,9 @@ export class NfcPage implements OnDestroy {
 
     addIcons({
       radioOutline,
-      homeOutline
+      homeOutline,
+      timeOutline,
+      closeCircleOutline
     });
     this.route.queryParams.subscribe(params => {
       this.modo = params['modo'] || 'pagar';
@@ -105,7 +113,7 @@ export class NfcPage implements OnDestroy {
       this.estadoNFC = 'Comunicación exitosa';
       this.respuesta = resultado.message;
 
-     this.router.navigate(['/configuracion'],{
+     this.router.navigate(['/confirmacion'],{
       queryParams: {
         modo: 'pagar ',
         destinatario: 'Comercio de prueba',
@@ -134,11 +142,10 @@ export class NfcPage implements OnDestroy {
 
   const monto = Number(this.importe);
 
-if (!this.importe || !Number.isFinite(monto) || monto <=0){
-  alert('Ingresa un importe válido.');
+  if (!this.importe || !Number.isFinite(monto) || monto <= 0) {
+    alert('Ingresa un importe válido.');
     return;
   }
-
 
   try {
     const referencia =
@@ -150,14 +157,14 @@ if (!this.importe || !Number.isFinite(monto) || monto <=0){
     });
 
     if (resultado.success) {
-      this.estadoNFC = 'Listo para recibir un pago';
+      this.estadoNFC = 'Esperando conexión NFC';
       this.respuesta = referencia;
 
-      alert(
-        'Solicitud NFC preparada.\n\n' +
-        'Importe: $' + monto.toFixed(2) + '\n' +
-        'Referencia: ' + referencia
-      );
+      this.solicitudPreparada = true;
+      this.solicitudExpirada = false;
+      this.segundosRestantes = 60;
+
+      this.iniciarTemporizadorNFC();
     }
 
   } catch (error) {
@@ -166,7 +173,30 @@ if (!this.importe || !Number.isFinite(monto) || monto <=0){
     alert('No se pudo preparar la solicitud NFC.');
   }
 }
+iniciarTemporizadorNFC() {
 
+  if (this.temporizadorNFC) {
+    clearInterval(this.temporizadorNFC);
+  }
+
+  this.temporizadorNFC = setInterval(() => {
+
+    if (this.segundosRestantes > 0) {
+      this.segundosRestantes--;
+    }
+
+    if (this.segundosRestantes <= 0) {
+
+      clearInterval(this.temporizadorNFC);
+      this.temporizadorNFC = undefined;
+
+      this.solicitudExpirada = true;
+      this.estadoNFC = 'Solicitud expirada';
+
+    }
+
+  }, 1000);
+}
   async comprobarHCE() {
     try {
       const resultado = await Nfc.checkHceSupport();
@@ -186,6 +216,11 @@ if (!this.importe || !Number.isFinite(monto) || monto <=0){
   }
 
   async ngOnDestroy() {
+    if (this.temporizadorNFC) {
+    clearInterval(this.temporizadorNFC);
+    this.temporizadorNFC = undefined;
+    }
+     
     try {
       await Nfc.stopReader();
     } catch (error) {

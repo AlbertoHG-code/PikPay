@@ -1,103 +1,197 @@
-
 <ion-content [fullscreen]="true">
 
   <div class="nfc-container">
 
+    <!-- Encabezado -->
     <div class="encabezado">
       <h1>PikPaY</h1>
       <p>
-        {{ modo === 'pagar'
-          ? 'Acerca tu teléfono para realizar el pago'
-          : 'Prepara tu teléfono para recibir un pago' }}
+        {{ solicitudPreparada
+          ? 'Solicitud de cobro NFC'
+          : modo === 'pagar'
+            ? 'Acerca tu teléfono para realizar el pago'
+            : 'Prepara tu teléfono para recibir un pago' }}
       </p>
     </div>
 
-    <div class="tarjeta-nfc">
+    <!-- VISTA DE SOLICITUD PREPARADA -->
+    <div
+      class="solicitud-preparada"
+      *ngIf="modo === 'cobrar' && solicitudPreparada">
+
+      <div class="icono-solicitud">
+        <ion-icon name="radio-outline"></ion-icon>
+      </div>
+
+      <h2>Solicitud NFC preparada</h2>
+
+      <p class="instruccion">
+        Acerca el teléfono que realizará el pago
+        a este dispositivo.
+      </p>
+
+      <!-- Importe -->
+      <div class="importe-solicitud">
+        <span>Importe solicitado</span>
+        <h1>${{ importe }}</h1>
+      </div>
+
+      <!-- Referencia -->
+      <div class="referencia-solicitud">
+        <span>REFERENCIA NFC</span>
+        <strong>{{ respuesta }}</strong>
+      </div>
+
+      <!-- Temporizador -->
+      <div class="temporizador">
+        <ion-icon name="time-outline"></ion-icon>
+
+        <div>
+          <span>Tiempo restante</span>
+          <h2>
+            {{ segundosRestantes === 60
+              ? '01:00'
+              : '00:' + (segundosRestantes < 10 ? '0' : '') + segundosRestantes }}
+          </h2>
+        </div>
+      </div>
+
+      <!-- Estado de la solicitud -->
+      <div
+        class="estado-solicitud"
+        *ngIf="!solicitudExpirada">
+
+        <span class="punto-estado"></span>
+
+        <div>
+          <strong>Esperando conexión NFC</strong>
+          <p>Acerca el otro dispositivo para compartir la referencia.</p>
+        </div>
+
+      </div>
+
+      <!-- Solicitud vencida -->
+      <div
+        class="solicitud-expirada"
+        *ngIf="solicitudExpirada">
+
+        <ion-icon name="close-circle-outline"></ion-icon>
+
+        <div>
+          <strong>Solicitud expirada</strong>
+          <p>Genera una nueva solicitud para continuar.</p>
+        </div>
+
+      </div>
+
+      <ion-button
+        expand="block"
+        (click)="regresarInicio()"
+        fill="outline"
+        color="medium">
+
+        <ion-icon name="home-outline" slot="start"></ion-icon>
+        Regresar al menú
+
+      </ion-button>
+
+    </div>
+
+    <!-- FORMULARIO NFC -->
+    <div class="tarjeta-nfc" *ngIf="!solicitudPreparada">
 
       <div class="icono-nfc">
         <ion-icon name="radio-outline"></ion-icon>
       </div>
 
+      <!-- MODO PAGAR -->
       <div *ngIf="modo === 'pagar'">
+
         <h2>Pagar con NFC</h2>
+
         <p>
           Acerca la parte trasera de tu teléfono
           al dispositivo que recibirá el pago.
         </p>
-      </div>
 
-      <div *ngIf="modo === 'cobrar'">
-        <h2>Cobrar con NFC</h2>
-        <p>
-          Tu dispositivo está preparado para
-          recibir la comunicación NFC.
-        </p>
-      </div>
+        <div class="estado-nfc">
+          <span class="punto-estado"></span>
+          {{ estadoNFC }}
+        </div>
 
-      <div class="estado-nfc">
-        <span class="punto-estado"></span>
-        {{ estadoNFC }}
-      </div>
+        <ion-button
+          *ngIf="!leyendoNFC"
+          expand="block"
+          (click)="iniciarNFC()">
 
-      <!-- Botón para iniciar lectura -->
-    <ion-button
-      *ngIf="modo === 'pagar' && !leyendoNFC"
-      expand="block"
-      (click)="iniciarNFC()">
-    <ion-icon name="radio-outline" slot="start"></ion-icon>
-        Iniciar lectura NFC
-  </ion-button>
+          <ion-icon name="radio-outline" slot="start"></ion-icon>
+          Iniciar lectura NFC
 
-      <!-- Indicador de lectura -->
-    <div *ngIf="modo === 'pagar' && leyendoNFC" class="lectura-nfc">
+        </ion-button>
 
-    <ion-spinner name="crescent"></ion-spinner>
+        <div *ngIf="leyendoNFC" class="lectura-nfc">
 
-      <h3>Buscando dispositivo NFC...</h3>
+          <ion-spinner name="crescent"></ion-spinner>
 
-      <p>
-          Acerca la parte trasera de ambos teléfonos
-          para establecer la comunicación.
-      </p>
+          <h3>Buscando dispositivo NFC...</h3>
+
+          <p>
+            Acerca la parte trasera de ambos teléfonos
+            para establecer la comunicación.
+          </p>
+
+        </div>
+
+        <div class="resultado-nfc" *ngIf="respuesta">
+          <h3>Respuesta recibida</h3>
+          <p>{{ respuesta }}</p>
+        </div>
 
       </div>
 
+      <!-- MODO COBRAR -->
       <div *ngIf="modo === 'cobrar'" class="seccion-cobro">
 
-      <ion-label>Importe a cobrar</ion-label>
+        <h2>Cobrar con NFC</h2>
 
-      <ion-input
-        type="number"
-        inputmode="decimal"
-        placeholder="0.00"
-        [(ngModel)]="importe">
-      </ion-input>
+        <p>
+          Ingresa el importe que deseas cobrar
+          y prepara tu solicitud NFC.
+        </p>
 
+        <ion-label>Importe a cobrar</ion-label>
+
+        <ion-input
+          type="number"
+          inputmode="decimal"
+          placeholder="0.00"
+          [(ngModel)]="importe">
+        </ion-input>
+
+        <ion-button
+          expand="block"
+          (click)="prepararCobroNFC()">
+
+          <ion-icon name="radio-outline" slot="start"></ion-icon>
+          Preparar cobro NFC
+
+        </ion-button>
+
+      </div>
+
+      <!-- Regresar -->
       <ion-button
         expand="block"
-        (click)="prepararCobroNFC()">
-            Preparar cobro NFC
+        fill="outline"
+        color="medium"
+        (click)="regresarInicio()">
+
+        <ion-icon name="home-outline" slot="start"></ion-icon>
+        Menú
+
       </ion-button>
 
-      </div>
-
-      <div class="resultado-nfc" *ngIf="respuesta">
-        <h3>Respuesta recibida</h3>
-        <p>{{ respuesta }}</p>
-      </div>
-
     </div>
-
-    <ion-button
-      expand="block"
-      fill="outline"
-      color="medium"
-      (click)="regresarInicio()">
-
-      <ion-icon name="home-outline" slot="start"></ion-icon>
-      Menú
-
-    </ion-button>
 
   </div>
 

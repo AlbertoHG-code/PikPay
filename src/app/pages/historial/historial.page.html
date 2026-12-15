@@ -1,0 +1,105 @@
+
+<ion-content [fullscreen]="true">
+
+  <div class="historial-container">
+
+    <!-- Encabezado -->
+    <div class="encabezado">
+      <button class="boton-regresar" (click)="regresarInicio()">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </button>
+
+      <h1>Historial</h1>
+
+      <div class="espacio"></div>
+    </div>
+
+    <!-- Resumen -->
+    <div class="resumen">
+      <p>Movimientos recientes</p>
+      <h2>{{ movimientos.length }} movimientos</h2>
+      <span>Consulta tus pagos y cobros</span>
+    </div>
+
+    <!-- Filtros -->
+    <div class="filtros">
+      <ion-segment
+        [value]="filtro"
+        (ionChange)="cambiarFiltro($event)"
+        mode="md">
+
+        <ion-segment-button value="todos">
+          <ion-label>Todos</ion-label>
+        </ion-segment-button>
+
+        <ion-segment-button value="pago">
+          <ion-label>Pagos</ion-label>
+        </ion-segment-button>
+
+        <ion-segment-button value="cobro">
+          <ion-label>Cobros</ion-label>
+        </ion-segment-button>
+
+      </ion-segment>
+    </div>
+
+    <!-- Lista de movimientos -->
+    <div class="lista-movimientos">
+
+      <div
+        class="movimiento"
+        *ngFor="let movimiento of movimientosFiltrados">
+
+        <div
+          class="icono-movimiento"
+          [ngClass]="movimiento.tipo">
+
+          <ion-icon
+            [name]="movimiento.tipo === 'pago'
+              ? 'arrow-up-outline'
+              : 'arrow-down-outline'">
+          </ion-icon>
+
+        </div>
+
+        <div class="informacion">
+          <h3>{{ movimiento.nombre }}</h3>
+          <p>{{ movimiento.concepto }}</p>
+          <span>{{ movimiento.fecha }}</span>
+        </div>
+
+        <div class="detalle">
+          <h3 [ngClass]="movimiento.tipo">
+            {{ movimiento.tipo === 'pago' ? '-' : '+' }}
+            ${{ movimiento.importe | number:'1.2-2' }}
+          </h3>
+
+          <span
+            class="estado"
+            [ngClass]="movimiento.estado.toLowerCase()">
+
+            {{ movimiento.estado }}
+
+          </span>
+        </div>
+
+      </div>
+
+      <!-- Sin movimientos -->
+      <div
+        class="sin-movimientos"
+        *ngIf="movimientosFiltrados.length === 0">
+
+        <ion-icon name="receipt-outline"></ion-icon>
+
+        <h3>Sin movimientos</h3>
+
+        <p>No hay registros en esta categoría.</p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</ion-content>

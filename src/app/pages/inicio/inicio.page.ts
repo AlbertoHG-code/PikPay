@@ -182,5 +182,8 @@ async iniciarLecturaNFC() {
   abrirPerfil() {
     this.router.navigate(['/perfil']);
   }
+  abrirHistorial() {
+  this.router.navigate(['/historial']);
+}
 
 }
