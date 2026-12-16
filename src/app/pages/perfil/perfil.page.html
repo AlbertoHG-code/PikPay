@@ -20,28 +20,33 @@
         <ion-icon name="person-outline"></ion-icon>
       </div>
 
-      <h2>Anonimo A. B.</h2>
-      <p>anonimo123@correo.com</p>
+      <h2>{{ sesion.usuario()?.nombre }} {{ sesion.usuario()?.apellidos }}</h2>
+      <p>{{ sesion.usuario()?.email }}</p>
     </div>
 
     <!-- Cuentas vinculadas -->
     <div class="seccion">
       <h3>Cuentas vinculadas</h3>
 
-      <div class="opcion" (click)="agregarCuenta()">
-        <ion-icon name="card-outline"></ion-icon>
-        <div class="opcion-info">
-          <strong>Cuentas vinculadas</strong>
-          <p>Administra tus cuentas bancarias</p>
+      @for (c of cuentas(); track c.id) {
+        <div class="opcion">
+          <ion-icon name="card-outline"></ion-icon>
+          <div class="opcion-info">
+            <strong>{{ c.banco }} •••• {{ c.terminacion }}</strong>
+            <p>{{ estadoCuenta(c) }}{{ c.predeterminada ? ' · Principal' : '' }}</p>
+          </div>
         </div>
-        <ion-icon name="chevron-forward-outline" class="flecha"></ion-icon>
-      </div>
+      } @empty {
+        <p class="sin-cuentas">
+          {{ cargandoCuentas() ? 'Cargando cuentas…' : 'Vincula una cuenta CLABE para poder cobrar.' }}
+        </p>
+      }
 
       <div class="opcion" (click)="agregarCuenta()">
         <ion-icon name="add-circle-outline"></ion-icon>
         <div class="opcion-info">
-          <strong>Agregar cuenta</strong>
-          <p>Vincula una nueva cuenta bancaria</p>
+          <strong>Administrar cuentas</strong>
+          <p>Consulta o vincula tus cuentas bancarias</p>
         </div>
         <ion-icon name="chevron-forward-outline" class="flecha"></ion-icon>
       </div>

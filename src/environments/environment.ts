@@ -1,16 +1,12 @@
-// This file can be replaced during build by using the `fileReplacements` array.
-// `ng build` replaces `environment.ts` with `environment.prod.ts`.
-// The list of file replacements can be found in `angular.json`.
-
+// Configuración de desarrollo. `ng build` (producción) usa environment.prod.ts.
+//
+// apiUrl = dirección del backend Pago Express (Spring Boot):
+//   - Navegador (ng serve / ionic serve):  http://localhost:8080
+//   - Emulador de Android:                  http://10.0.2.2:8080
+//   - Teléfono físico en la misma red Wi-Fi: http://<IP de la PC>:8080  (ipconfig en Windows)
 export const environment = {
   production: false,
+  apiUrl: 'http://localhost:8080',
+  // Muestra botones para simular la aprobación del banco (perfil "simulado" del backend).
+  simulador: true,
 };
-
-/*
- * For easier debugging in development mode, you can import the following file
- * to ignore zone related error stack frames such as `zone.run`, `zoneDelegate.invokeTask`.
- *
- * This import should be commented out in production mode because it will have a negative impact
- * on performance if an error is thrown.
- */
-// import 'zone.js/plugins/zone-error';  // Included with Angular CLI.

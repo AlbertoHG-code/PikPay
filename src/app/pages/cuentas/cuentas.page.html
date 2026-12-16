@@ -30,8 +30,7 @@
 
       <h2>Mis cuentas</h2>
 
-      <div class="cuenta-card"
-        *ngFor="let cuenta of cuentas">
+      <div class="cuenta-card" *ngFor="let cuenta of cuentas()">
 
         <div class="cuenta-icono">
           <ion-icon name="card-outline"></ion-icon>
@@ -39,24 +38,20 @@
 
         <div class="cuenta-info">
           <strong>
-            {{ cuenta.alias || 'Cuenta bancaria' }}
+            {{ cuenta.banco }} •••• {{ cuenta.terminacion }}
           </strong>
 
           <p>{{ cuenta.titular }}</p>
+          <p>{{ estadoCuenta(cuenta) }}{{ cuenta.predeterminada ? ' · Principal' : '' }}</p>
         </div>
-
-        <button class="boton-eliminar"
-          (click)="eliminarCuenta(cuenta.id)">
-          <ion-icon name="trash-outline"></ion-icon>
-        </button>
 
       </div>
 
       <!-- Cuando no hay cuentas -->
-      <div class="sin-cuentas" *ngIf="cuentas.length === 0">
+      <div class="sin-cuentas" *ngIf="cuentas().length === 0">
         <ion-icon name="card-outline"></ion-icon>
-        <h3>No tienes cuentas vinculadas</h3>
-        <p>Agrega una cuenta para comenzar.</p>
+        <h3>{{ cargando() ? 'Cargando cuentas…' : 'No tienes cuentas vinculadas' }}</h3>
+        <p>{{ cargando() ? 'Consultando tus cuentas.' : 'Agrega una cuenta para poder cobrar.' }}</p>
       </div>
 
     </div>
@@ -128,16 +123,16 @@
       <div class="aviso">
         <ion-icon name="information-circle-outline"></ion-icon>
         <p>
-          Tus datos estarán sujetos a validación.
-          El registro definitivo estará disponible
-          al conectar el backend.
+          Revisamos que la CLABE sea válida y la damos de alta
+          en CoDi. Ahí recibirás los pagos de tus cobros.
         </p>
       </div>
 
       <!-- Guardar -->
-      <button class="boton-guardar" (click)="agregarCuenta()">
-        <ion-icon name="save-outline"></ion-icon>
-        Guardar cuenta
+      <button class="boton-guardar" (click)="agregarCuenta()" [disabled]="guardando()">
+        <ion-spinner *ngIf="guardando()" name="crescent"></ion-spinner>
+        <ion-icon *ngIf="!guardando()" name="save-outline"></ion-icon>
+        {{ guardando() ? 'Guardando…' : 'Guardar cuenta' }}
       </button>
 
     </div>

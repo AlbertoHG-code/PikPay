@@ -48,7 +48,7 @@
 
       <div
         class="movimiento"
-        *ngFor="let movimiento of movimientosFiltrados">
+        *ngFor="let movimiento of movimientosFiltrados; trackBy: porId">
 
         <div
           class="icono-movimiento"
@@ -92,9 +92,9 @@
 
         <ion-icon name="receipt-outline"></ion-icon>
 
-        <h3>Sin movimientos</h3>
+        <h3>{{ cargando() ? 'Cargando…' : 'Sin movimientos' }}</h3>
 
-        <p>No hay registros en esta categoría.</p>
+        <p>{{ cargando() ? 'Consultando tus pagos y cobros.' : 'No hay registros en esta categoría.' }}</p>
 
       </div>
 

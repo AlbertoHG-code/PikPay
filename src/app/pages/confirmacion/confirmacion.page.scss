@@ -120,3 +120,12 @@ ion-content {
   font-weight: 700;
   --border-radius: 12px;
 }
+
+/* Espera de la autorización en el banco */
+.esperando {
+  text-align: center;
+  margin-top: 16px;
+  ion-spinner { width: 40px; height: 40px; }
+  h2 { font-size: 1.1rem; margin: 12px 0 6px; }
+  p { margin: 0; opacity: .75; }
+}

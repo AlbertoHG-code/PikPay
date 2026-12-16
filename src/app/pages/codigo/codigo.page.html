@@ -56,8 +56,8 @@
 
       </div>
 
-        <ion-button expand="block" (click)="buscarCodigo()">
-          Continuar
+        <ion-button expand="block" [disabled]="cargando()" (click)="buscarCodigo()">
+          @if (cargando()) { <ion-spinner name="crescent"></ion-spinner> } @else { Continuar }
         </ion-button>
 
       </div>
@@ -65,30 +65,37 @@
       <!-- SECCIÓN COBRAR -->
       <div *ngIf="modo === 'cobrar'" class="seccion-codigo">
 
-        <ion-label>Importe a cobrar</ion-label>
+        @if (cobro(); as cobro) {
+          <div class="codigo-generado">
+            <p>Tu código de cobro</p>
+            <h2>{{ cobro.codigoCorto }}</h2>
+            <p>Importe: {{ cobro.importe | currency:'MXN':'symbol-narrow':'1.2-2' }}</p>
+            <p>Vence a las {{ cobro.fechaExpiracion | date:'HH:mm' }}</p>
+            <p>
+              @if (cobro.estado === 'EN_PROCESO') { El cliente está autorizando el pago en su banco… }
+              @else { Esperando el pago… }
+            </p>
+          </div>
 
-        <ion-input
-          type="number"
-          inputmode="decimal"
-          placeholder="0.00"
-          [(ngModel)]="importe">
-        </ion-input>
+          <ion-button expand="block" fill="outline" color="medium" (click)="cancelarCobro()">
+            Cancelar cobro
+          </ion-button>
+          @if (simulador) {
+            <ion-button expand="block" fill="clear" size="small" class="boton-dev" (click)="simularPago()">
+              Simular que me pagaron (solo desarrollo)
+            </ion-button>
+          }
+        } @else {
+          <ion-label>Importe a cobrar</ion-label>
+          <ion-input type="number" inputmode="decimal" placeholder="0.00" [(ngModel)]="importe"></ion-input>
 
-        <ion-button expand="block" (click)="generarCodigo()">
-          Generar código
-        </ion-button>
+          <ion-label>Concepto (opcional)</ion-label>
+          <ion-input maxlength="40" placeholder="Ej. Tacos" [(ngModel)]="concepto"></ion-input>
 
-        <div class="codigo-generado" *ngIf="codigoGenerado">
-
-        <p>Tu código de cobro</p>
-
-           <h2>{{ codigoGenerado }}</h2>
-
-        <p>
-            Importe: {{ importeGenerado | currency:'MXN':'symbol':'1.2-2' }}
-        </p>
-
-</div>
+          <ion-button expand="block" [disabled]="cargando()" (click)="generarCodigo()">
+            @if (cargando()) { <ion-spinner name="crescent"></ion-spinner> } @else { Generar código }
+          </ion-button>
+        }
 
       </div>
 

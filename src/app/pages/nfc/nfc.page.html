@@ -6,7 +6,7 @@
     <div class="encabezado">
       <h1>PikPaY</h1>
       <p>
-        {{ solicitudPreparada
+        {{ solicitudPreparada()
           ? 'Solicitud de cobro NFC'
           : modo === 'pagar'
             ? 'Acerca tu teléfono para realizar el pago'
@@ -17,7 +17,7 @@
     <!-- VISTA DE SOLICITUD PREPARADA -->
     <div
       class="solicitud-preparada"
-      *ngIf="modo === 'cobrar' && solicitudPreparada">
+      *ngIf="modo === 'cobrar' && solicitudPreparada()">
 
       <div class="icono-solicitud">
         <ion-icon name="radio-outline"></ion-icon>
@@ -33,13 +33,13 @@
       <!-- Importe -->
       <div class="importe-solicitud">
         <span>Importe solicitado</span>
-        <h1>${{ importe }}</h1>
+        <h1>${{ cobro()?.importe | number:'1.2-2' }}</h1>
       </div>
 
       <!-- Referencia -->
       <div class="referencia-solicitud">
-        <span>REFERENCIA NFC</span>
-        <strong>{{ respuesta }}</strong>
+        <span>{{ simulador && sinNfcEnEsteEquipo() ? 'TOKEN NFC (cópialo en la otra ventana)' : 'FOLIO' }}</span>
+        <strong>{{ simulador && sinNfcEnEsteEquipo() ? respuesta() : cobro()?.folio }}</strong>
       </div>
 
       <!-- Temporizador -->
@@ -48,18 +48,14 @@
 
         <div>
           <span>Tiempo restante</span>
-          <h2>
-            {{ segundosRestantes === 60
-              ? '01:00'
-              : '00:' + (segundosRestantes < 10 ? '0' : '') + segundosRestantes }}
-          </h2>
+          <h2>{{ tiempoRestante() }}</h2>
         </div>
       </div>
 
       <!-- Estado de la solicitud -->
       <div
         class="estado-solicitud"
-        *ngIf="!solicitudExpirada">
+        *ngIf="!solicitudExpirada()">
 
         <span class="punto-estado"></span>
 
@@ -73,7 +69,7 @@
       <!-- Solicitud vencida -->
       <div
         class="solicitud-expirada"
-        *ngIf="solicitudExpirada">
+        *ngIf="solicitudExpirada()">
 
         <ion-icon name="close-circle-outline"></ion-icon>
 
@@ -83,6 +79,24 @@
         </div>
 
       </div>
+
+      <ion-button
+        *ngIf="!solicitudExpirada()"
+        expand="block"
+        fill="clear"
+        color="danger"
+        (click)="cancelarCobro()">
+        Cancelar cobro
+      </ion-button>
+
+      <ion-button
+        *ngIf="simulador && !solicitudExpirada()"
+        expand="block"
+        fill="outline"
+        class="boton-dev"
+        (click)="simularPago()">
+        Simular pago desde un banco (solo desarrollo)
+      </ion-button>
 
       <ion-button
         expand="block"
@@ -98,7 +112,7 @@
     </div>
 
     <!-- FORMULARIO NFC -->
-    <div class="tarjeta-nfc" *ngIf="!solicitudPreparada">
+    <div class="tarjeta-nfc" *ngIf="!solicitudPreparada()">
 
       <div class="icono-nfc">
         <ion-icon name="radio-outline"></ion-icon>
@@ -116,11 +130,11 @@
 
         <div class="estado-nfc">
           <span class="punto-estado"></span>
-          {{ estadoNFC }}
+          {{ estadoNFC() }}
         </div>
 
         <ion-button
-          *ngIf="!leyendoNFC"
+          *ngIf="!leyendoNFC()"
           expand="block"
           (click)="iniciarNFC()">
 
@@ -129,7 +143,16 @@
 
         </ion-button>
 
-        <div *ngIf="leyendoNFC" class="lectura-nfc">
+        <ion-button
+          *ngIf="simulador"
+          expand="block"
+          fill="outline"
+          class="boton-dev"
+          (click)="pegarToken()">
+          Pegar token NFC (prueba en navegador)
+        </ion-button>
+
+        <div *ngIf="leyendoNFC()" class="lectura-nfc">
 
           <ion-spinner name="crescent"></ion-spinner>
 
@@ -142,9 +165,9 @@
 
         </div>
 
-        <div class="resultado-nfc" *ngIf="respuesta">
-          <h3>Respuesta recibida</h3>
-          <p>{{ respuesta }}</p>
+        <div class="resultado-nfc" *ngIf="respuesta()">
+          <h3>Referencia recibida</h3>
+          <p>{{ respuesta() }}</p>
         </div>
 
       </div>
@@ -168,11 +191,22 @@
           [(ngModel)]="importe">
         </ion-input>
 
+        <ion-label>Concepto (opcional)</ion-label>
+
+        <ion-input
+          type="text"
+          maxlength="40"
+          placeholder="Ej. Tacos"
+          [(ngModel)]="concepto">
+        </ion-input>
+
         <ion-button
           expand="block"
+          [disabled]="preparando()"
           (click)="prepararCobroNFC()">
 
-          <ion-icon name="radio-outline" slot="start"></ion-icon>
+          <ion-spinner *ngIf="preparando()" name="crescent"></ion-spinner>
+          <ion-icon *ngIf="!preparando()" name="radio-outline" slot="start"></ion-icon>
           Preparar cobro NFC
 
         </ion-button>

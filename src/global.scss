@@ -35,3 +35,15 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.system.css';
+
+/* Botones solo de desarrollo (environment.simulador). Clase repetida para ganar a los estilos de cada página. */
+ion-button.boton-dev.boton-dev {
+  --background: transparent;
+  --background-hover: rgba(20, 85, 217, 0.08);
+  --color: #1455d9;
+  --box-shadow: none;
+  height: auto;
+  margin-top: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}

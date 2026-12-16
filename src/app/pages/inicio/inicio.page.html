@@ -12,7 +12,7 @@
     <div class="usuario">
       <div class="saludo">
         <h2>¡Hola!</h2>
-        <h3>Anonimo A. B.</h3>
+        <h3>{{ nombre }}</h3>
         <p>Bienvenido a PikPaY</p>
       </div>
 
@@ -69,23 +69,22 @@
       <a (click)="abrirHistorial()">Ver todos</a>
     </div>
 
-    <div class="movimiento">
-      <ion-icon name="bag-outline"></ion-icon>
-      <div>
-        <strong>Pago realizado</strong>
-        <p>Ejemplo de movimiento</p>
+    @for (t of movimientos(); track t.id) {
+      <div class="movimiento">
+        <ion-icon [name]="t.soyPagador ? 'bag-outline' : 'arrow-down-circle-outline'"></ion-icon>
+        <div>
+          <strong>{{ titulo(t) }}</strong>
+          <p>{{ t.soyPagador ? t.nombreComercial : t.concepto }} · {{ t.fechaInicio | date:'d MMM, HH:mm' }}</p>
+        </div>
+        <span [class.negativo]="t.soyPagador" [class.positivo]="!t.soyPagador">
+          {{ t.soyPagador ? '-' : '+' }}{{ t.importe | currency:'MXN':'symbol-narrow':'1.2-2' }}
+        </span>
       </div>
-      <span class="negativo">-$250.00</span>
-    </div>
-
-    <div class="movimiento">
-      <ion-icon name="arrow-down-circle-outline"></ion-icon>
-      <div>
-        <strong>Cobro recibido</strong>
-        <p>Ejemplo de movimiento</p>
-      </div>
-      <span class="positivo">+$500.00</span>
-    </div>
+    } @empty {
+      <p class="sin-movimientos">
+        {{ cargandoHistorial() ? 'Cargando movimientos…' : 'Aún no tienes movimientos.' }}
+      </p>
+    }
 
   </div>
 </ion-content>

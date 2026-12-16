@@ -121,3 +121,17 @@ ion-button {
   font-size: 14px;
   overflow-wrap: anywhere;
 }
+
+/* Botones del simulador (solo desarrollo): texto, sin fondo */
+ion-button.boton-dev,
+.seccion-codigo ion-button.boton-dev {
+  --background: transparent;
+  --background-hover: rgba(20, 85, 217, 0.08);
+  --color: #1455d9;
+  --box-shadow: none;
+  height: auto;
+  margin-top: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: none;
+}
